@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { X } from "lucide-react";
 import { Btn } from "./fields";
 
@@ -9,8 +10,9 @@ export function Modal({ open, onClose, title, children, wide, footer }: { open: 
     return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
   }, [open, onClose]);
   if (!open) return null;
-  return (
-    <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/50 p-4 sm:p-8" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+  // Rendered into <body> so sticky/fixed parents (editor sidebars, toolbars) can never cover it.
+  return createPortal(
+    <div className="fixed inset-0 z-[80] flex items-start justify-center overflow-y-auto bg-black/50 p-4 sm:p-8" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
       <div role="dialog" aria-modal="true" aria-label={title} className={`w-full ${wide ? "max-w-5xl" : "max-w-2xl"} rounded-lg bg-white shadow-xl`}>
         <div className="flex items-center justify-between border-b border-zinc-200 px-5 py-4">
           <h2 className="text-lg font-semibold text-zinc-800">{title}</h2>
@@ -19,7 +21,8 @@ export function Modal({ open, onClose, title, children, wide, footer }: { open: 
         <div className="max-h-[75vh] overflow-y-auto p-5">{children}</div>
         {footer && <div className="flex justify-end gap-2 border-t border-zinc-200 px-5 py-4">{footer}</div>}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 

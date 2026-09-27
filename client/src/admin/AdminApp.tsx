@@ -15,6 +15,7 @@ import NavManager from "./pages/NavManager";
 import MediaLibraryPage from "./pages/MediaLibraryPage";
 import ThemeSettingsPage from "./pages/ThemeSettingsPage";
 import StoragePage from "./pages/StoragePage";
+import CoverStudioPage from "./pages/CoverStudioPage";
 import AdminUsers from "./pages/AdminUsers";
 
 function SuperadminOnly({ children }: { children: React.ReactNode }) {
@@ -42,6 +43,7 @@ export default function AdminApp() {
           {COLLECTION_KEYS.map((k) => <Route key={`${k}-e`} path={`${k}/:id`} element={<CollectionEditor key={k} name={k} />} />)}
           <Route path="navigation" element={<NavManager />} />
           <Route path="media" element={<MediaLibraryPage />} />
+          <Route path="covers" element={<CoverStudioPage />} />
           <Route path="theme" element={<ThemeSettingsPage />} />
           <Route path="storage" element={<SuperadminOnly><StoragePage /></SuperadminOnly>} />
           <Route path="users" element={<SuperadminOnly><AdminUsers /></SuperadminOnly>} />

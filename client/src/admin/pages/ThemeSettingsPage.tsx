@@ -66,7 +66,7 @@ export default function ThemeSettingsPage() {
               <Field label="CV / résumé link (optional)"><TextInput value={t.profile.resumeUrl} onChange={(e) => upN("profile", { resumeUrl: e.target.value })} placeholder="https://… or an uploaded PDF" /></Field>
               <div className="space-y-3"><Toggle checked={t.profile.available} onChange={(v) => upN("profile", { available: v })} label="Available for work" />
                 <Field label="Availability text"><TextInput value={t.profile.availabilityText} onChange={(e) => upN("profile", { availabilityText: e.target.value })} /></Field></div>
-              <div className="md:col-span-2 rounded-xl border border-zinc-200 p-4"><ImagePicker label="Portrait / illustration" value={t.portrait} onChange={(v) => up({ portrait: v })} hint="Transparent PNG. Used in the hero, CTA banners, 404 page and footer." /></div>
+              <div className="md:col-span-2 rounded-xl border border-zinc-200 p-4"><ImagePicker generate={false} label="Portrait / illustration" value={t.portrait} onChange={(v) => up({ portrait: v })} hint="Transparent PNG. Used in the hero, CTA banners, 404 page and footer." /></div>
             </Grid>
           )}
 
@@ -75,10 +75,10 @@ export default function ThemeSettingsPage() {
               <Field label="Site name"><TextInput value={t.siteName} onChange={(e) => up({ siteName: e.target.value })} /></Field>
               <Field label="Tagline"><TextInput value={t.tagline} onChange={(e) => up({ tagline: e.target.value })} /></Field>
               <Note>By default the logo is your round mark plus your name, set in the heading font — it adapts to light and dark mode automatically. Upload image logos below only if you want to replace it.</Note>
-              <div className="rounded-xl border border-zinc-200 p-4"><ImagePicker label="Image logo — light mode (optional)" value={t.logo} onChange={(v) => up({ logo: v })} hint="Leave empty to use mark + name" /></div>
-              <div className="rounded-xl border border-zinc-200 p-4"><ImagePicker label="Image logo — dark mode (optional)" value={t.logoLight} onChange={(v) => up({ logoLight: v })} /></div>
-              <ImagePicker label="Round mark / avatar" value={t.mark} onChange={(v) => up({ mark: v })} hint="Square image, shown in a circle: logo, author avatar, admin" />
-              <ImagePicker label="Favicon" value={t.favicon} onChange={(v) => up({ favicon: v })} hint="Square PNG, at least 64×64" />
+              <div className="rounded-xl border border-zinc-200 p-4"><ImagePicker generate={false} label="Image logo — light mode (optional)" value={t.logo} onChange={(v) => up({ logo: v })} hint="Leave empty to use mark + name" /></div>
+              <div className="rounded-xl border border-zinc-200 p-4"><ImagePicker generate={false} label="Image logo — dark mode (optional)" value={t.logoLight} onChange={(v) => up({ logoLight: v })} /></div>
+              <ImagePicker generate={false} label="Round mark / avatar" value={t.mark} onChange={(v) => up({ mark: v })} hint="Square image, shown in a circle: logo, author avatar, admin" />
+              <ImagePicker generate={false} label="Favicon" value={t.favicon} onChange={(v) => up({ favicon: v })} hint="Square PNG, at least 64×64" />
             </Grid>
           )}
 

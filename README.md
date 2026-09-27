@@ -35,7 +35,7 @@ Default login (set your own with `SEED_ADMIN_EMAIL` / `SEED_ADMIN_PASSWORD` befo
 change the password after the first sign-in under **Admin users**):
 
 ```
-yakubuanas04@gmail.com / ChangeMe123!
+admin@anasyakubu.dev / ChangeMe123!
 ```
 
 **Database name.** Everything connects to `DB_NAME` (default `anasyakubu-db`) — the API, the seed
@@ -100,6 +100,7 @@ Admin → **Storage** can test the connection, or switch to Cloudinary / FTP lat
 | **Writing** | Blog posts and articles with the rich editor: headings, lists, quotes, links, inline code, **code blocks with a language** (highlighted on the site with a copy button), **images from your library**, dividers. Topic, tags, cover, publish date (future dates stay hidden), featured flag, SEO preview, drafts. |
 | **Projects** | Case studies: status (live / building / concept / archived), category (drives the Work filters), role, year, live link, **source code link**, stack, key results, gallery, problem / what I built / outcome. |
 | **Services** | What you offer, each with its own page and a "Book a call about this" button. |
+| **Cover Studio** | Design poster-style covers in the site's look for any project or post: pick the item, choose one of 14 templates (terminal, headline, API request, code window, invoice, messages, payments, servers, calendar, vote, gallery, steps, learning, dots), edit the text, corner label and number, pick colours from the palette, shuffle, choose a size — then **Save & set as cover** (uploads to Media → “covers” on S3 and sets it on the item) or **Download**. |
 | **Media** | Upload and manage images (stored on S3). |
 | **Menus** | Header and footer links. |
 | **Design & Settings** | **Profile** (name, role, location, GitHub username, availability, CV link, portrait), brand images, **colours** (with separate light & dark backgrounds and a live preview), fonts (heading / body / mono), header button & announcement bar, booking hours & call types, contact & social links, footer, SEO & analytics. |
@@ -114,6 +115,11 @@ Home hero · Page header · Projects (showcase, grid or index, with filters) · 
 - `/api/v1/sitemap.xml` lists every public page for search engines.
 
 ---
+
+### Generating covers while you edit
+Every image field in the editors (project cover, post cover, share images, section images) has a **Generate** button next to Library and URL. It opens the Cover Studio pre-filled from what you're editing — a post starts as a big headline cover with its title, a project gets a template matched to its words (invoices → invoice, email/SMS → messages, AI/code → code window…) with its name and number in the corners. **Save & use as cover** uploads it and fills the field; remember to press **Save** on the post or project afterwards.
+
+The covers are drawn in your browser with `<canvas>`, so nothing extra runs on the server.
 
 ## 5. Before launch — please check
 

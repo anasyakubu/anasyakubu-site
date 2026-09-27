@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { Upload, Search, Trash2, ImageOff, Check, FolderOpen, Link as LinkIcon } from "lucide-react";
+import { Upload, Search, Trash2, ImageOff, Check, FolderOpen, Link as LinkIcon, Sparkles } from "lucide-react";
+import { CoverStudioModal, defaultsFor, useCoverContext } from "../cover/CoverStudio";
 import { api, assetUrl, errMsg } from "../../lib/api";
 import type { MediaAsset } from "../../lib/types";
 import { Modal } from "./Modal";
@@ -106,8 +107,12 @@ export function MediaLibraryGrid({ onSelect, selectable, multiple, selected = []
 }
 
 /** Single image field with preview, library picker and direct URL entry. */
-export function ImagePicker({ value, onChange, label = "Image", hint }: { value: string; onChange: (url: string) => void; label?: string; hint?: string }) {
+export function ImagePicker({ value, onChange, label = "Image", hint, generate = true }: { value: string; onChange: (url: string) => void; label?: string; hint?: string; generate?: boolean }) {
   const [open, setOpen] = useState(false);
+  const [studio, setStudio] = useState(false);
+  const ctx = useCoverContext();
+  const social = /share|social|og/i.test(label);
+  const initial = { ...defaultsFor(ctx?.kind || "", ctx?.item, ctx?.index), ...(social ? { width: 1200, height: 630 } : {}) };
   const [urlMode, setUrlMode] = useState(false);
   return (
     <div>
@@ -116,6 +121,7 @@ export function ImagePicker({ value, onChange, label = "Image", hint }: { value:
         {value ? <img src={assetUrl(value)} alt="" className="h-16 w-24 rounded border border-zinc-200 object-cover" /> : <span className="flex h-16 w-24 items-center justify-center rounded border border-dashed border-zinc-300 text-xs text-zinc-400">None</span>}
         <div className="flex flex-wrap gap-2">
           <Btn variant="ghost" onClick={() => setOpen(true)}><FolderOpen size={14} />Library</Btn>
+          {generate && <Btn variant="ghost" onClick={() => setStudio(true)} title="Design a cover in the site's style"><Sparkles size={14} />Generate</Btn>}
           <Btn variant="ghost" onClick={() => setUrlMode((v) => !v)}><LinkIcon size={14} />URL</Btn>
           {value && <Btn variant="subtle" onClick={() => onChange("")}>Remove</Btn>}
         </div>
@@ -125,6 +131,7 @@ export function ImagePicker({ value, onChange, label = "Image", hint }: { value:
       <Modal open={open} onClose={() => setOpen(false)} title="Media library" wide>
         <MediaLibraryGrid selectable onSelect={(a) => { onChange(a.url); setOpen(false); }} />
       </Modal>
+      {generate && <CoverStudioModal open={studio} onClose={() => setStudio(false)} initial={initial} onUse={onChange} fileName={ctx?.item?.slug || ctx?.item?.title || label} />}
     </div>
   );
 }

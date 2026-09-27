@@ -12,6 +12,7 @@ import { SortableList } from "../components/SortableList";
 import { ImagePicker } from "../components/MediaPicker";
 import { useCrud } from "../components/useCrud";
 import { COLLECTIONS, type CollectionConfig } from "../collections";
+import { CoverContext } from "../cover/CoverStudio";
 
 type Row = Record<string, any> & { _id: string };
 
@@ -146,6 +147,7 @@ export function CollectionEditor({ name }: { name: string }) {
         <Btn variant="ghost" onClick={() => save()} disabled={busy}><Save size={15} />Save</Btn>
         {on ? <Btn variant="subtle" onClick={() => save(false)} disabled={busy}>Unpublish</Btn> : <Btn variant="brand" onClick={() => save(true)} disabled={busy}>{c.publish.onLabel === "Visible" ? "Show on site" : "Publish"}</Btn>}
       </div>
+      <CoverContext.Provider value={{ kind: c.key, item: form, index: typeof form.order === "number" ? form.order : undefined }}>
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
         <Card className="p-6"><BlockForm fields={c.main} value={form} onChange={change} /></Card>
         <div className="space-y-6 lg:sticky lg:top-24">
@@ -167,6 +169,7 @@ export function CollectionEditor({ name }: { name: string }) {
           )}
         </div>
       </div>
+      </CoverContext.Provider>
     </div>
   );
 }

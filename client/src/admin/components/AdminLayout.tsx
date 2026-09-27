@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import {
-  LayoutDashboard, FileText, Newspaper, Briefcase, Layers, CalendarCheck, Inbox, Mail, BarChart3,
+  LayoutDashboard, FileText, Newspaper, Briefcase, Layers, CalendarCheck, Sparkles, Inbox, Mail, BarChart3,
   Menu as MenuIcon, Image, Palette, HardDrive, UserCog, LogOut, ExternalLink, X,
 } from "lucide-react";
 import { useAdminAuth } from "./auth";
@@ -16,7 +16,7 @@ const GROUPS: { title: string; items: Item[] }[] = [
   { title: "Inbox", items: [{ to: "/admin/bookings", label: "Bookings", icon: CalendarCheck, badge: "bookings" }, { to: "/admin/messages", label: "Messages", icon: Inbox, badge: "messages" }, { to: "/admin/subscribers", label: "Subscribers", icon: Mail }] },
   { title: "Content", items: [
     { to: "/admin/pages", label: "Pages", icon: FileText }, { to: "/admin/posts", label: "Writing", icon: Newspaper },
-    { to: "/admin/projects", label: "Projects", icon: Briefcase }, { to: "/admin/services", label: "Services", icon: Layers },
+    { to: "/admin/projects", label: "Projects", icon: Briefcase }, { to: "/admin/services", label: "Services", icon: Layers }, { to: "/admin/covers", label: "Cover Studio", icon: Sparkles },
     { to: "/admin/media", label: "Media", icon: Image },
   ] },
   { title: "Site", items: [
