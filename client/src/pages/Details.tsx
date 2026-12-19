@@ -3,7 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import { fmtDate, readingMinutes, useEntry, useList, usePost } from "../content/collections";
 import { getSectionDef } from "../content/sections";
 import { Icon } from "../components/ui/Icon";
-import { Arrow, Chip, Img, Rich, Skeleton, StatusPill, prefersReducedMotion, useScrollProgress, useSeo } from "../components/site/ui";
+import { Arrow, Chip, Img, Rich, Skeleton, StatusPill, useReducedMotion, useScrollProgress } from "../components/site/ui";
+import { useSeo } from "../seo/useSeo";
+import { postMeta, projectMeta, serviceMeta } from "../seo/meta";
+import { canonicalUrl } from "../seo/config";
 import { PostCard, ProjectCard, ServiceCard } from "../components/sections/Collections";
 import { Cta, Newsletter } from "../components/sections/Blocks";
 import { PostBody, useActiveHeading, type TocItem } from "../components/site/PostBody";
@@ -42,7 +45,8 @@ export function ServiceDetail() {
   const { slug = "" } = useParams();
   const { item: s, status } = useEntry("services", slug);
   const all = useList("services");
-  useSeo(s?.seo?.title || s?.title, s?.seo?.description || s?.summary, s?.seo?.image || s?.image);
+  const { theme } = useTheme();
+  useSeo(s ? serviceMeta(s, theme) : null);
   useReveal(s);
   if (status === "loading") return <Loading />;
   if (!s) return <NotFound />;
@@ -79,7 +83,7 @@ export function ServiceDetail() {
 /** The cover starts tilted back like a screen on a desk and lies flat as you scroll to it. */
 function TiltCover({ src, alt }: { src: string; alt: string }) {
   const [ref, p] = useScrollProgress<HTMLDivElement>();
-  const t = prefersReducedMotion() ? 1 : Math.min(1, p * 2.4);
+  const t = useReducedMotion() ? 1 : Math.min(1, p * 2.4);
   return (
     <div ref={ref} className="dl-container" style={{ perspective: "1600px" }}>
       <div className="overflow-hidden rounded-card bg-sunken shadow-lift" style={{ transform: `rotateX(${(1 - t) * 24}deg) scale(${0.9 + t * 0.1})`, transformOrigin: "50% 100%" }}>
@@ -94,7 +98,8 @@ export function ProjectDetail() {
   const { slug = "" } = useParams();
   const { item: p, status } = useEntry("projects", slug);
   const all = useList("projects");
-  useSeo(p?.seo?.title || p?.title, p?.seo?.description || p?.summary, p?.seo?.image || p?.coverImage);
+  const { theme } = useTheme();
+  useSeo(p ? projectMeta(p, theme) : null);
   useReveal(p);
   if (status === "loading") return <Loading />;
   if (!p) return <NotFound />;
@@ -183,11 +188,11 @@ export function PostDetail() {
   const [toc, setToc] = useState<TocItem[]>([]);
   const onToc = useCallback((t: TocItem[]) => setToc(t), []);
   const active = useActiveHeading(toc.map((t) => t.id));
-  useSeo(p?.seo?.title || p?.title, p?.seo?.description || p?.excerpt, p?.seo?.image || p?.coverImage);
+  useSeo(p ? postMeta(p, theme) : null);
   useReveal(p);
   if (status === "loading") return <Loading />;
   if (!p) return <NotFound />;
-  const url = window.location.href;
+  const url = canonicalUrl(`/writing/${p.slug}`);
   const share: [string, string, string][] = [
     ["twitter", `https://twitter.com/intent/tweet?text=${encodeURIComponent(p.title)}&url=${encodeURIComponent(url)}`, "Share on X"],
     ["linkedin", `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "Share on LinkedIn"],

@@ -1,3 +1,4 @@
+import { useMode } from "../../lib/mode";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { assetUrl } from "../../lib/api";
@@ -13,7 +14,7 @@ export function Img({ src, alt = "", className, style, eager }: { src?: string; 
   if (!url || broken) {
     return (
       <span role={alt ? "img" : undefined} aria-label={alt || undefined} style={style} className={cx("dl-dots flex items-center justify-center bg-sunken", className)}>
-        <img src="/brand/mark.png" alt="" className="h-10 w-10 rounded-full opacity-50 grayscale" />
+        <img src="/brand/mark-128.png" alt="" className="h-10 w-10 rounded-full opacity-50 grayscale" />
       </span>
     );
   }
@@ -113,25 +114,6 @@ export function StatusPill({ status, className }: { status: string; className?: 
 }
 
 /** Sets <title>, description and social image for a page. */
-export function useSeo(title?: string, description?: string, image?: string) {
-  const { theme } = useTheme();
-  useEffect(() => {
-    const suffix = theme.seo?.titleSuffix || theme.siteName;
-    document.title = title ? `${title} · ${suffix}` : `${theme.siteName} — ${theme.tagline}`;
-    const set = (sel: string, attr: string, key: string, val?: string) => {
-      if (!val) return;
-      let m = document.head.querySelector<HTMLMetaElement>(sel);
-      if (!m) { m = document.createElement("meta"); m.setAttribute(attr, key); document.head.appendChild(m); }
-      m.content = val;
-    };
-    const desc = description || theme.seo?.metaDescription;
-    set("meta[name='description']", "name", "description", desc);
-    set("meta[property='og:title']", "property", "og:title", document.title);
-    set("meta[property='og:description']", "property", "og:description", desc);
-    set("meta[property='og:image']", "property", "og:image", image || theme.seo?.ogImage ? new URL(assetUrl(image || theme.seo.ogImage), window.location.origin).href : undefined);
-  }, [title, description, image, theme]);
-}
-
 export function SocialIcons({ className }: { className?: string; dark?: boolean }) {
   const { theme } = useTheme();
   const map: [keyof typeof theme.socialLinks, string, string][] = [["github", "github", "GitHub"], ["linkedin", "linkedin", "LinkedIn"], ["x", "twitter", "X"], ["instagram", "instagram", "Instagram"], ["youtube", "youtube", "YouTube"], ["facebook", "facebook", "Facebook"], ["dribbble", "dribbble", "Dribbble"]];
@@ -152,7 +134,8 @@ export function SocialIcons({ className }: { className?: string; dark?: boolean 
 /** Round avatar mark + name, drawn in the site's own type (or an uploaded logo image). */
 export function Logo({ className, size = "md" }: { className?: string; size?: "sm" | "md" | "lg" }) {
   const { theme } = useTheme();
-  const img = document.documentElement.classList.contains("dark") ? theme.logoLight || theme.logo : theme.logo;
+  const { resolved } = useMode();
+  const img = resolved === "dark" ? theme.logoLight || theme.logo : theme.logo;
   if (img) return <img src={assetUrl(img)} alt={theme.siteName} className={cx(size === "lg" ? "h-12" : "h-8", "w-auto", className)} />;
   const name = theme.profile?.name || theme.siteName;
   return (
@@ -181,6 +164,17 @@ export function Availability({ className }: { className?: string }) {
 
 /* ---------------------------------------------------------------- motion helpers --- */
 
+/** Reduced-motion preference as state: false on the server and the first client render, so prerendered HTML hydrates cleanly. */
+export function useReducedMotion() {
+  const [r, setR] = useState(false);
+  useEffect(() => {
+    const m = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setR(m.matches);
+    const h = () => setR(m.matches);
+    m.addEventListener("change", h); return () => m.removeEventListener("change", h);
+  }, []);
+  return r;
+}
 export const prefersReducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** 0 → 1 as the element travels through the viewport (or its own height, for sticky scenes). */

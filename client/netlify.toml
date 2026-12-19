@@ -1,8 +1,65 @@
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
-
+# Netlify mirror of the site. Pages are prerendered to static HTML (npm run build), and each
+# page's canonical URL points at the primary domain (VITE_SITE_URL), so the mirror isn't
+# indexed as duplicate content. Unknown URLs get dist/404.html with a real 404 status.
 [build]
   publish = "dist"
-  command = "npm run build" 
+  command = "npm run build"
+
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/blog"
+  to = "/writing"
+  status = 301
+[[redirects]]
+  from = "/articles"
+  to = "/writing"
+  status = 301
+[[redirects]]
+  from = "/blog/:slug"
+  to = "/writing/:slug"
+  status = 301
+[[redirects]]
+  from = "/articles/:slug"
+  to = "/writing/:slug"
+  status = 301
+[[redirects]]
+  from = "/projects/:slug"
+  to = "/work/:slug"
+  status = 301
+
+# The admin is a client-side app.
+[[redirects]]
+  from = "/admin"
+  to = "/app.html"
+  status = 200
+[[redirects]]
+  from = "/admin/*"
+  to = "/app.html"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "SAMEORIGIN"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/app.html"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+[[headers]]
+  for = "/llms*"
+  [headers.values]
+    Content-Type = "text/plain; charset=utf-8"

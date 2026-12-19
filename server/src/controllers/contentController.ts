@@ -99,24 +99,29 @@ export async function publicPost(req: Request, res: Response, next: NextFunction
   } catch (e) { next(e); }
 }
 
-/** sitemap.xml for search engines — point Search Console at /api/v1/sitemap.xml (or proxy it to /sitemap.xml). */
+/**
+ * A live sitemap built from the database. The public site ships its own /sitemap.xml (generated at build
+ * time); this one is a fallback and a way to check what is published right now.
+ */
 export async function sitemap(_req: Request, res: Response, next: NextFunction) {
   try {
     const { env } = await import("../config/env.js");
     const { Page } = await import("../models/Page.js");
-    const base = (env.clientUrls[0] || "").replace(/\/+$/, "");
+    const base = env.siteUrl;
+    const xml = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
     const [pages, posts, services, projects] = await Promise.all([
       Page.find({ isPublished: true }).select("slug isHome updatedAt").lean(),
       Post.find(livePosts()).select("slug updatedAt").lean(),
       Service.find({ isPublished: true }).select("slug updatedAt").lean(),
       Project.find({ isPublished: true }).select("slug updatedAt").lean(),
     ]);
-    const u = (path: string, d?: Date) => `<url><loc>${base}${path}</loc>${d ? `<lastmod>${new Date(d).toISOString().slice(0, 10)}</lastmod>` : ""}</url>`;
+    const u = (path: string, d?: Date) => `<url><loc>${xml(base + path.split("/").map(encodeURIComponent).join("/"))}</loc>${d ? `<lastmod>${new Date(d).toISOString().slice(0, 10)}</lastmod>` : ""}</url>`;
     const urls = [
       ...pages.map((p: any) => u(p.isHome ? "/" : `/${p.slug}`, p.updatedAt)),
       ...posts.map((p: any) => u(`/writing/${p.slug}`, p.updatedAt)), ...services.map((p: any) => u(`/services/${p.slug}`, p.updatedAt)),
       ...projects.map((p: any) => u(`/work/${p.slug}`, p.updatedAt)),
     ];
+    res.set("X-Robots-Tag", "noindex");
     res.type("application/xml").send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>`);
   } catch (e) { next(e); }
 }

@@ -14,6 +14,7 @@ import { Modal, ConfirmDelete } from "../components/Modal";
 import { SortableList } from "../components/SortableList";
 import { BlockForm } from "../components/BlockForm";
 import { ImagePicker } from "../components/MediaPicker";
+import { SeoPreview } from "../components/SeoPreview";
 
 type EditablePage = Page & { _id: string };
 const GROUPS = SECTION_GROUPS;
@@ -121,11 +122,11 @@ export default function PageBuilder() {
   return (
     <div>
       {/* Toolbar */}
-      <div className="sticky top-14 z-20 -mx-4 mb-6 lg:top-0 flex flex-wrap items-center gap-3 border-b border-zinc-200 bg-zinc-50/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
+      <div className="sticky top-14 z-20 -mx-4 mb-6 lg:top-0 flex flex-wrap items-center gap-3 border-b border-zinc-200 bg-paper/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:-mx-10 lg:px-10">
         <button onClick={back} className="rounded-md p-2 text-zinc-500 hover:bg-white hover:text-zinc-900" aria-label="Back to pages"><ArrowLeft size={18} /></button>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="truncate text-xl font-bold text-zinc-900">{page.title || "Untitled page"}</h1>
+            <h1 className="truncate font-heading text-xl tracking-[-.025em] text-zinc-900">{page.title || "Untitled page"}</h1>
             {page.isHome && <Badge tone="primary">home</Badge>}
             {page.isPublished ? <Badge tone="green">published</Badge> : <Badge tone="amber">draft</Badge>}
             {dirty && <Badge tone="amber">unsaved changes</Badge>}
@@ -142,7 +143,7 @@ export default function PageBuilder() {
         {/* Section list */}
         <div className="lg:col-span-5 xl:col-span-4">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="text-xs font-semibold uppercase tracking-wider text-zinc-500">Sections, top to bottom</h2>
+            <h2 className="text-xs font-semibold text-zinc-500">Sections, top to bottom</h2>
             <Btn variant="ghost" className="!px-2.5 !py-1 text-xs" onClick={() => setLibrary({ at: page.sections.length })}><Plus size={13} />Add section</Btn>
           </div>
           {page.sections.length === 0 ? (
@@ -227,12 +228,12 @@ export default function PageBuilder() {
             if (!defs.length) return null;
             return (
               <div key={g}>
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-500">{g}</h3>
+                <h3 className="mb-2 text-xs font-semibold text-zinc-500">{g}</h3>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {defs.map((d) => (
-                    <button key={d.type} onClick={() => library && addSection(d, library.at)} className="group flex items-start gap-3 rounded-lg border border-zinc-200 bg-white p-4 text-left transition hover:-tranzinc-y-0.5 hover:border-primary hover:shadow-md">
+                    <button key={d.type} onClick={() => library && addSection(d, library.at)} className="group flex items-start gap-3 rounded-lg bg-surface shadow-inset p-4 text-left transition hover:-tranzinc-y-0.5 hover:border-primary hover:shadow-md">
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-zinc-100 text-zinc-600 transition group-hover:bg-primary group-hover:text-white"><Icon name={d.icon} size={19} /></span>
-                      <span><span className="block text-sm font-semibold text-zinc-900">{d.label}</span><span className="mt-0.5 block text-xs leading-relaxed text-zinc-500">{d.description}</span></span>
+                      <span><span className="block font-heading text-[16px] tracking-[-.02em] text-ink">{d.label}</span><span className="mt-0.5 block text-xs leading-relaxed text-zinc-500">{d.description}</span></span>
                     </button>
                   ))}
                 </div>
@@ -251,7 +252,8 @@ export default function PageBuilder() {
           </Field>
           <div><Toggle checked={page.isPublished} onChange={(v) => { if (page.isHome && !v) { toast.error("The home page must stay published"); return; } update((p) => ({ ...p, isPublished: v })); }} label="Published (visible to visitors)" /></div>
           <div className="rounded-md border border-zinc-200 bg-zinc-50/60 p-4">
-            <div className="mb-3 text-xs font-semibold uppercase tracking-wide text-zinc-600">Search engines & sharing</div>
+            <div className="mb-3 font-heading text-[17px] tracking-[-.02em] text-ink">Search engines & sharing</div>
+            <div className="mb-5"><SeoPreview isHome={page.isHome} path={page.isHome ? "/" : `/${slugify(page.slug)}`} title={page.seo?.title || page.title} description={page.seo?.description} image={page.seo?.image} /></div>
             <div className="space-y-4">
               <Field label="SEO title" hint="Leave empty to use the page title"><TextInput value={page.seo?.title || ""} onChange={(e) => update((p) => ({ ...p, seo: { ...p.seo, title: e.target.value } }))} /></Field>
               <Field label="Description" hint={`${(page.seo?.description || "").length}/160 characters — shown under the link in Google`}><TextArea rows={3} value={page.seo?.description || ""} onChange={(e) => update((p) => ({ ...p, seo: { ...p.seo, description: e.target.value } }))} /></Field>

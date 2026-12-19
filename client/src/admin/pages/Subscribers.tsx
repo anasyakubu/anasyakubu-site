@@ -28,7 +28,7 @@ export default function Subscribers() {
         <div className="border-b border-zinc-100 p-3"><label className="relative block sm:w-72"><Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" /><TextInput className="!pl-9" placeholder="Search emails…" value={crud.search} onChange={(e) => crud.setSearch(e.target.value)} /></label></div>
         {!crud.items.length ? <Empty icon={<Mail size={20} />} title={crud.loading ? "Loading…" : "No subscribers yet"} text="The newsletter box in the footer and the Newsletter section collect emails here." /> : (
           <table className="w-full text-left text-[13px]">
-            <thead className="bg-zinc-50 text-[11px] uppercase tracking-wider text-zinc-400"><tr><th className="px-5 py-2.5">Email</th><th className="px-5 py-2.5">Status</th><th className="hidden px-5 py-2.5 sm:table-cell">Source</th><th className="px-5 py-2.5">Joined</th><th /></tr></thead>
+            <thead className="bg-zinc-50 text-[11px] text-zinc-400"><tr><th className="px-5 py-2.5">Email</th><th className="px-5 py-2.5">Status</th><th className="hidden px-5 py-2.5 sm:table-cell">Source</th><th className="px-5 py-2.5">Joined</th><th /></tr></thead>
             <tbody className="divide-y divide-zinc-100">
               {crud.items.map((s) => (
                 <tr key={s._id} className="hover:bg-zinc-50/60">

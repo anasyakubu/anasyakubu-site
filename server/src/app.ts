@@ -34,6 +34,10 @@ export function createApp() {
   app.use(cors(corsOptions));
   app.options("*", cors(corsOptions));
 
+  // The API is data for the site, not pages: keep its JSON out of search results.
+  app.use((req, res, next) => { if (!req.path.startsWith(env.storage.routePath)) res.setHeader("X-Robots-Tag", "noindex, nofollow"); next(); });
+  app.get("/robots.txt", (_req, res) => res.type("text/plain").send("User-agent: *\nDisallow: /\n"));
+
   app.use(express.json({ limit: "5mb" }));
   app.use(express.text({ type: "text/plain", limit: "16kb" })); // navigator.sendBeacon (analytics)
   app.use(cookieParser());

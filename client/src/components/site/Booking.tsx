@@ -17,7 +17,7 @@ export function BookingWizard({ only }: { only?: string[] }) {
   const cfg = theme.booking;
   const services = useList("services");
   const types = useMemo(() => (cfg.types || []).filter((t) => !only?.length || only.includes(t.key)), [cfg.types, only]);
-  const params = useMemo(() => new URLSearchParams(window.location.search), []);
+  const params = useMemo(() => new URLSearchParams(typeof window === "undefined" ? "" : window.location.search), []);
   const [step, setStep] = useState(0);
   const [type, setType] = useState(() => types.find((t) => t.key === params.get("type"))?.key || "");
   const days = useMemo(() => bookableDays(cfg), [cfg]);

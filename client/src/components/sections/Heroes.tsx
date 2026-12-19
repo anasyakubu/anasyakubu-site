@@ -5,7 +5,7 @@ import { cx, lines } from "../../lib/utils";
 import { useTheme } from "../../theme/ThemeContext";
 import { useList } from "../../content/collections";
 import { Icon } from "../ui/Icon";
-import { Availability, Buttons, Img, Section, Title, prefersReducedMotion, usePointer, useScrollProgress, type SectionData } from "../site/ui";
+import { Availability, Buttons, Img, Section, Title, useReducedMotion, usePointer, useScrollProgress, type SectionData } from "../site/ui";
 
 const DEPTH = 2600; // how far the room goes back, in px
 
@@ -87,7 +87,7 @@ function Stats({ stats, className, style }: { stats: { value: string; label: str
 
 function TunnelHero({ data }: { data: SectionData }) {
   const projects = useList("projects");
-  const reduced = prefersReducedMotion();
+  const reduced = useReducedMotion();
   const [ref, p] = useScrollProgress<HTMLElement>("pin");
   const [stage, pt] = usePointer<HTMLDivElement>(1);
   const [entered, setEntered] = useState(false);

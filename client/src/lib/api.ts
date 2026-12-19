@@ -24,7 +24,7 @@ export function assetUrl(path?: string) {
   if (!path) return "";
   if (/^(https?:)?\/\//i.test(path) || path.startsWith("data:") || path.startsWith("blob:")) return path;
   // Files bundled with the site itself (built-in logo etc.) are served by the website, not the API.
-  if (/^\/(assets|src|@fs|images|brand|covers)\//.test(path) || path === "/favicon.png") return path;
+  if (/^\/(assets|src|@fs|images|brand|covers|og)\//.test(path) || /^\/[\w.-]+\.(png|ico|jpe?g|svg|webp|webmanifest)$/.test(path)) return path;
   return `${SERVER_URL}${path.startsWith("/") ? "" : "/"}${path}`;
 }
 

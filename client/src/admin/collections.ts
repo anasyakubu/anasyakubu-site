@@ -45,7 +45,7 @@ export const COLLECTIONS: Record<string, CollectionConfig> = {
       f.image("coverImage", "Cover image"), f.text("publishedAt", "Publish date", "YYYY-MM-DD — future dates stay hidden until then"),
       f.bool("featured", "Feature this post"), f.text("authorName", "Author"), f.text("authorRole", "Author role"), f.image("authorImage", "Author photo")],
     toForm: (x) => ({ ...x, publishedAt: x.publishedAt ? String(x.publishedAt).slice(0, 10) : "" }),
-    empty: { type: "blog", title: "", slug: "", excerpt: "", body: "<p></p>", category: "", tags: [], coverImage: "", authorName: "Anas Yakubu", authorRole: "Backend & Cloud Engineer", authorImage: "/brand/mark.png", featured: false, status: "draft", publishedAt: "", seo },
+    empty: { type: "blog", title: "", slug: "", excerpt: "", body: "<p></p>", category: "", tags: [], coverImage: "", authorName: "Anas Yakubu", authorRole: "Backend & Cloud Engineer", authorImage: "/brand/mark-128.png", featured: false, status: "draft", publishedAt: "", seo },
   },
   projects: {
     key: "projects", endpoint: "/admin/projects", title: "Projects", singular: "project",

@@ -1,10 +1,14 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, Loader2, Lock, Mail } from "lucide-react";
+import { ArrowRight, Eye, EyeOff, Loader2 } from "lucide-react";
 import { api, setToken, errMsg, assetUrl } from "../../lib/api";
 import { useAdminAuth } from "../components/auth";
 import { useTheme } from "../../theme/ThemeContext";
-import { Logo } from "../../components/site/ui";
+import { SEO } from "../../seo/config";
+import { inputCls } from "../components/fields";
+import { cx } from "../../lib/utils";
+
+const host = (() => { try { return new URL(SEO.siteUrl).host; } catch { return ""; } })();
 
 export default function Login() {
   const { user, setUser } = useAdminAuth();
@@ -15,6 +19,7 @@ export default function Login() {
   const [show, setShow] = useState(false);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
+  useEffect(() => { document.title = `Sign in · ${theme.siteName} Studio`; }, [theme.siteName]);
   if (user) return <Navigate to="/admin" replace />;
 
   const submit = async (e: FormEvent) => {
@@ -29,45 +34,46 @@ export default function Login() {
   };
 
   return (
-    <div className="grid min-h-screen bg-paper font-sans lg:grid-cols-[1.05fr_1fr]">
-      {/* Brand panel */}
-      <div className="tone-green grain relative hidden overflow-hidden border-r-2 border-zinc-950 p-12 lg:flex lg:flex-col">
-        <div className="relative z-[2]"><Logo /></div>
-        <div className="relative z-[2] mt-auto max-w-md space-y-5">
-          <p className="dl-eyebrow">Content studio</p>
-          <h1 className="text-[2.8rem] leading-[1] text-ink">Your portfolio, <span className="dl-accent">your way.</span></h1>
-          <p className="text-[15px] leading-relaxed text-muted">Projects, writing with code, pages, bookings and visitor analytics for {theme.siteName} — all in one place.</p>
-        </div>
-        <div className="absolute -right-10 bottom-0 z-[1] w-[46%]">
-          <div className="absolute inset-x-[6%] bottom-[8%] aspect-square rounded-full border-2 border-[#111010] bg-sun" />
-          <img src={assetUrl(theme.portrait)} alt="" className="relative w-full" />
-        </div>
-      </div>
-
+    <div className="grid min-h-screen bg-paper p-3 font-sans text-ink lg:grid-cols-[1fr_minmax(420px,.9fr)] lg:gap-3">
       {/* Form */}
-      <div className="relative flex items-center justify-center p-6 sm:p-12">
-        <div className="dl-grid-bg pointer-events-none absolute inset-0 lg:hidden" />
-        <form onSubmit={submit} className="relative w-full max-w-[380px] animate-rise">
-          <img src={assetUrl(theme.mark)} alt="" className="mb-8 h-14 w-14 rounded-full border-2 border-zinc-950" />
-          <h2 className="text-2xl font-bold tracking-tight text-zinc-950">Welcome back</h2>
-          <p className="mt-1.5 text-sm text-zinc-500">Sign in to manage {theme.siteName}.</p>
-          <div className="mt-8 space-y-4">
+      <div className="flex flex-col px-5 py-6 sm:px-10 lg:px-16">
+        <div className="flex items-center gap-3">
+          <img src={assetUrl(theme.mark)} alt="" className="h-10 w-10 rounded-full bg-primary object-cover" />
+          <span className="font-heading text-[17px] tracking-[-.02em]">{theme.siteName} <span className="text-muted">Studio</span></span>
+        </div>
+
+        <form onSubmit={submit} className="my-auto w-full max-w-[400px] animate-rise py-12">
+          <h1 className="font-heading text-[2.8rem] leading-[.98] tracking-[-.045em]">Sign in to<span className="block text-muted">your studio.</span></h1>
+          <p className="mt-4 text-[15px] leading-relaxed text-muted">Edit pages, publish writing and projects, answer bookings and messages.</p>
+
+          <div className="mt-10 space-y-4">
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-zinc-600">Email</span>
-              <span className="relative block"><Mail size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
-                <input type="email" required autoFocus autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className="dl-input !pl-9" placeholder="you@email.com" /></span>
+              <span className="mb-1.5 block text-[13px] font-medium">Email</span>
+              <input type="email" required autoFocus autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className={cx(inputCls, "h-12 text-[15px]")} />
             </label>
             <label className="block">
-              <span className="mb-1.5 block text-xs font-semibold text-zinc-600">Password</span>
-              <span className="relative block"><Lock size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-zinc-400" />
-                <input type={show ? "text" : "password"} required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="dl-input !px-9" placeholder="••••••••" />
-                <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"} className="absolute right-2 top-1/2 -translate-y-1/2 rounded-md p-1.5 text-zinc-400 hover:text-zinc-700">{show ? <EyeOff size={15} /> : <Eye size={15} />}</button></span>
+              <span className="mb-1.5 block text-[13px] font-medium">Password</span>
+              <span className="relative block">
+                <input type={show ? "text" : "password"} required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={cx(inputCls, "h-12 pr-12 text-[15px]")} />
+                <button type="button" onClick={() => setShow(!show)} aria-label={show ? "Hide password" : "Show password"} className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-full p-2 text-muted hover:bg-ink/5 hover:text-ink">{show ? <EyeOff size={16} /> : <Eye size={16} />}</button>
+              </span>
             </label>
           </div>
-          {err && <p className="mt-4 rounded-lg bg-red-50 px-3.5 py-2.5 text-sm text-red-700 ring-1 ring-inset ring-red-200">{err}</p>}
-          <button type="submit" disabled={busy} className="dl-btn-primary mt-6 w-full !py-3">{busy ? <><Loader2 size={15} className="animate-spin" />Signing in…</> : "Sign in"}</button>
-          <p className="mt-8 text-center text-xs text-zinc-400">Forgot your password? Ask a superadmin to reset it under <span className="font-medium text-zinc-500">Admin users</span>.</p>
+          {err && <p role="alert" className="mt-4 rounded-xl bg-[#C8352E]/10 px-4 py-3 text-sm text-[#B02C26] dark:text-[#FF8A80]">{err}</p>}
+          <button type="submit" disabled={busy} className="mt-6 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-ink text-[15px] font-medium text-paper transition hover:bg-ink/85 active:scale-[.99] disabled:opacity-60">
+            {busy ? <><Loader2 size={16} className="animate-spin" />Signing in…</> : <>Sign in<ArrowRight size={16} /></>}
+          </button>
+          <p className="mt-6 text-[13px] leading-relaxed text-muted">Forgot your password? A superadmin can reset it under Admin users.</p>
         </form>
+
+        <a href="/" className="text-[13px] text-muted hover:text-ink">← Back to {host || "the website"}</a>
+      </div>
+
+      {/* The portrait on the site's green, as on the social cards */}
+      <div className="relative hidden overflow-hidden rounded-[28px] bg-primary lg:block" aria-hidden="true">
+        <div className="absolute inset-0" style={{ backgroundImage: "radial-gradient(rgb(255 255 255 / .16) 1.4px, transparent 1.6px)", backgroundSize: "18px 18px" }} />
+        <p className="absolute left-7 top-6 text-[14px] text-white/80">{host}</p>
+        <img src={assetUrl(theme.portrait)} alt="" className="absolute bottom-0 left-1/2 w-[118%] max-w-none -translate-x-[58%]" />
       </div>
     </div>
   );

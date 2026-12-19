@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 import type { Post, Project, Service } from "../lib/types";
 import { DEFAULT_POSTS, DEFAULT_PROJECTS, DEFAULT_SERVICES } from "./defaultData";
+import { snap } from "./snapshot";
 
 type ListKey = "services" | "projects";
 type ItemOf<K extends ListKey> = K extends "services" ? Service : Project;
@@ -27,24 +28,28 @@ function fetchList(key: ListKey): Promise<unknown[]> {
 }
 
 export function useList<K extends ListKey>(key: K) {
-  const [items, setItems] = useState<ItemOf<K>[] | null>((listCache.get(key) as ItemOf<K>[]) || null);
+  const [items, setItems] = useState<ItemOf<K>[] | null>(() => (listCache.get(key) as ItemOf<K>[]) || (snap<ItemOf<K>[]>(`list:${key}`) ?? null));
   useEffect(() => { let alive = true; fetchList(key).then((x) => alive && setItems(x as ItemOf<K>[])); return () => { alive = false; }; }, [key]);
   return items;
 }
 
 /** One service / product / project by slug. */
 export function useEntry<K extends ListKey>(key: K, slug: string) {
-  const [state, setState] = useState<{ item: ItemOf<K> | null; status: "loading" | "ready" | "missing" }>({ item: null, status: "loading" });
+  const [state, setState] = useState<{ item: ItemOf<K> | null; status: "loading" | "ready" | "missing"; slug?: string }>(() => {
+    const pre = snap<ItemOf<K>>(`entry:${key}/${slug}`);
+    return pre === undefined ? { item: null, status: "loading" } : { item: pre, status: pre ? "ready" : "missing", slug };
+  });
   useEffect(() => {
     let alive = true;
-    setState({ item: null, status: "loading" });
+    // Keep prerendered content on screen while it is refreshed; only show loading when the slug changes.
+    setState((s) => (s.slug === slug && s.status !== "loading" ? s : { item: null, status: "loading" }));
     api.get<ItemOf<K>>(`/${key}/${encodeURIComponent(slug)}`)
-      .then((r) => alive && setState({ item: r.data, status: "ready" }))
+      .then((r) => alive && setState({ item: r.data, status: "ready", slug }))
       .catch((e) => {
         if (!alive) return;
-        if (e?.response?.status === 404) return setState({ item: null, status: "missing" });
+        if (e?.response?.status === 404) return setState({ item: null, status: "missing", slug });
         const hit = (FALLBACK[key] as { slug: string }[]).find((x) => x.slug === slug) as ItemOf<K> | undefined;
-        setState({ item: hit || null, status: hit ? "ready" : "missing" });
+        setState({ item: hit || null, status: hit ? "ready" : "missing", slug });
       });
     return () => { alive = false; };
   }, [key, slug]);
@@ -54,7 +59,7 @@ export function useEntry<K extends ListKey>(key: K, slug: string) {
 export interface PostQuery { type?: string; category?: string; q?: string; page?: number; limit?: number; featured?: boolean }
 export interface PostPage { items: Post[]; total: number; page: number; pages: number; categories: string[] }
 
-function filterOffline(q: PostQuery): PostPage {
+export function filterOffline(q: PostQuery): PostPage {
   let items = DEFAULT_POSTS.filter((p) => p.status === "published");
   if (q.type && q.type !== "all") items = items.filter((p) => p.type === q.type);
   if (q.category) items = items.filter((p) => p.category === q.category);
@@ -65,8 +70,8 @@ function filterOffline(q: PostQuery): PostPage {
 }
 
 export function usePosts(q: PostQuery) {
-  const [data, setData] = useState<PostPage | null>(null);
   const key = JSON.stringify(q);
+  const [data, setData] = useState<PostPage | null>(() => snap<PostPage>(`posts:${key}`) ?? null);
   useEffect(() => {
     let alive = true;
     const params: Record<string, string> = {};
@@ -81,17 +86,20 @@ export function usePosts(q: PostQuery) {
 }
 
 export function usePost(slug: string) {
-  const [state, setState] = useState<{ post: Post | null; related: Post[]; status: "loading" | "ready" | "missing" }>({ post: null, related: [], status: "loading" });
+  const [state, setState] = useState<{ post: Post | null; related: Post[]; status: "loading" | "ready" | "missing"; slug?: string }>(() => {
+    const pre = snap<{ post: Post; related: Post[] }>(`post:${slug}`);
+    return pre === undefined ? { post: null, related: [], status: "loading" } : { post: pre?.post || null, related: pre?.related || [], status: pre ? "ready" : "missing", slug };
+  });
   useEffect(() => {
     let alive = true;
-    setState({ post: null, related: [], status: "loading" });
+    setState((s) => (s.slug === slug && s.status !== "loading" ? s : { post: null, related: [], status: "loading" }));
     api.get<{ post: Post; related: Post[] }>(`/posts/${encodeURIComponent(slug)}`)
-      .then((r) => alive && setState({ post: r.data.post, related: r.data.related || [], status: "ready" }))
+      .then((r) => alive && setState({ post: r.data.post, related: r.data.related || [], status: "ready", slug }))
       .catch((e) => {
         if (!alive) return;
-        if (e?.response?.status === 404) return setState({ post: null, related: [], status: "missing" });
+        if (e?.response?.status === 404) return setState({ post: null, related: [], status: "missing", slug });
         const post = DEFAULT_POSTS.find((p) => p.slug === slug) || null;
-        setState({ post, related: DEFAULT_POSTS.filter((p) => p.slug !== slug).slice(0, 3), status: post ? "ready" : "missing" });
+        setState({ post, related: DEFAULT_POSTS.filter((p) => p.slug !== slug).slice(0, 3), status: post ? "ready" : "missing", slug });
       });
     return () => { alive = false; };
   }, [slug]);

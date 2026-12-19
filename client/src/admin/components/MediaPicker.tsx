@@ -116,7 +116,7 @@ export function ImagePicker({ value, onChange, label = "Image", hint, generate =
   const [urlMode, setUrlMode] = useState(false);
   return (
     <div>
-      <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-zinc-600">{label}</span>
+      <span className="mb-1 block text-xs font-semibold text-zinc-600">{label}</span>
       <div className="flex items-center gap-3">
         {value ? <img src={assetUrl(value)} alt="" className="h-16 w-24 rounded border border-zinc-200 object-cover" /> : <span className="flex h-16 w-24 items-center justify-center rounded border border-dashed border-zinc-300 text-xs text-zinc-400">None</span>}
         <div className="flex flex-wrap gap-2">

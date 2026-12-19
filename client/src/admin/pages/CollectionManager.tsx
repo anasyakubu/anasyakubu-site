@@ -13,6 +13,7 @@ import { ImagePicker } from "../components/MediaPicker";
 import { useCrud } from "../components/useCrud";
 import { COLLECTIONS, type CollectionConfig } from "../collections";
 import { CoverContext } from "../cover/CoverStudio";
+import { SeoPreview } from "../components/SeoPreview";
 
 type Row = Record<string, any> & { _id: string };
 
@@ -137,11 +138,11 @@ export function CollectionEditor({ name }: { name: string }) {
 
   return (
     <div>
-      <div className="sticky top-14 z-20 -mx-4 mb-8 flex flex-wrap items-center gap-3 border-b border-zinc-200 bg-zinc-50/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:top-0 lg:-mx-10 lg:px-10">
+      <div className="sticky top-14 z-20 -mx-4 mb-8 flex flex-wrap items-center gap-3 border-b border-zinc-200 bg-paper/90 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:top-0 lg:-mx-10 lg:px-10">
         <button onClick={() => { if (!dirty || window.confirm("Leave without saving?")) navigate(`/admin/${c.key}`); }} className="rounded-lg p-2 text-zinc-500 hover:bg-white hover:text-zinc-900" aria-label="Back"><ArrowLeft size={18} /></button>
         <div className="min-w-0 flex-1">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-zinc-400">{c.title}</p>
-          <div className="flex items-center gap-2"><h1 className="truncate text-lg font-bold text-zinc-950">{form[c.titleKey] || `New ${c.singular}`}</h1><Badge tone={on ? "green" : "amber"}>{on ? c.publish.onLabel : c.publish.offLabel}</Badge>{dirty && <Badge>Unsaved</Badge>}</div>
+          <p className="text-[11px] font-semibold text-zinc-400">{c.title}</p>
+          <div className="flex items-center gap-2"><h1 className="truncate font-heading text-lg tracking-[-.025em] text-zinc-950">{form[c.titleKey] || `New ${c.singular}`}</h1><Badge tone={on ? "green" : "amber"}>{on ? c.publish.onLabel : c.publish.offLabel}</Badge>{dirty && <Badge>Unsaved</Badge>}</div>
         </div>
         {!isNew && c.publicPath && <a href={c.publicPath(form)} target="_blank" rel="noreferrer" className="hidden rounded-lg p-2 text-zinc-500 hover:bg-white hover:text-zinc-900 sm:block" title="View on site"><ExternalLink size={17} /></a>}
         <Btn variant="ghost" onClick={() => save()} disabled={busy}><Save size={15} />Save</Btn>
@@ -151,17 +152,13 @@ export function CollectionEditor({ name }: { name: string }) {
       <div className="grid items-start gap-6 lg:grid-cols-[1fr_340px]">
         <Card className="p-6"><BlockForm fields={c.main} value={form} onChange={change} /></Card>
         <div className="space-y-6 lg:sticky lg:top-24">
-          <Card className="p-5"><p className="mb-4 text-sm font-semibold text-zinc-900">Settings</p><BlockForm fields={c.side} value={form} onChange={change} /></Card>
+          <Card className="p-5"><p className="mb-4 font-heading text-[16px] tracking-[-.02em] text-ink">Settings</p><BlockForm fields={c.side} value={form} onChange={change} /></Card>
           {c.seo && (
             <Card className="p-5">
-              <p className="text-sm font-semibold text-zinc-900">Search & sharing</p>
-              <div className="mt-3 rounded-lg border border-zinc-200 bg-zinc-50 p-3">
-                <p className="truncate text-[13px] font-medium text-[#1a0dab]">{seo.title || form[c.titleKey] || "Page title"}</p>
-                <p className="truncate text-[11px] text-emerald-700">{window.location.host}{c.publicPath?.(form)}</p>
-                <p className="mt-0.5 line-clamp-2 text-[11px] text-zinc-500">{seo.description || form.summary || form.excerpt || form.description || "Add a description to control what search engines show."}</p>
-              </div>
+              <p className="font-heading text-[17px] tracking-[-.02em] text-ink">Search & sharing</p>
+              <div className="mt-3"><SeoPreview path={c.publicPath?.(form) || "/"} title={seo.title || form[c.titleKey]} description={seo.description} fallbackDescription={form.summary || form.excerpt || form.description} image={seo.image || form[c.imageKey]} /></div>
               <div className="mt-4 space-y-4">
-                <Field label="SEO title"><TextInput value={seo.title} onChange={(e) => setSeo("title", e.target.value)} placeholder={form[c.titleKey]} /></Field>
+                <Field label="SEO title" hint="Leave empty to use the title. The site name is added after it."><TextInput value={seo.title} onChange={(e) => setSeo("title", e.target.value)} placeholder={form[c.titleKey]} /></Field>
                 <Field label="Meta description" hint={`${(seo.description || "").length}/160`}><TextArea rows={3} value={seo.description} onChange={(e) => setSeo("description", e.target.value)} /></Field>
                 <ImagePicker label="Share image" value={seo.image} onChange={(v) => setSeo("image", v)} />
               </div>

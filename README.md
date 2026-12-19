@@ -127,4 +127,16 @@ The covers are drawn in your browser with `<canvas>`, so nothing extra runs on t
 - **Project links & years.** Live URLs, GitHub links and most years are empty — add them in Admin → Projects. Statuses for NACOS e-voting, the AWS gallery, FirstStep and HuntersPro were left blank because I didn't know them.
 - **Contact details.** The email is a placeholder (`hello@anasyakubu.dev`) — set yours in Design & Settings → Contact & social and → Profile. Add your LinkedIn URL if it differs.
 - **Project covers** are generated posters in the brand palette (`client/public/covers`). Replace them with screenshots whenever you like.
-- **Your old site.** This zip includes the git history of `anasyakubu/anasyakubu-site`; `git status` will show the old files as deleted and the new `client/` and `server/` folders as added. Commit and push, then point your Vercel project at `client/`.
+- **Your repository.** This zip has no git history. Copy its contents into your local clone of `anasyakubu/anasyakubu-site` (keep your `.git` folder and your own `.env` files), commit and push, then point your Vercel project at `client/`.
+
+## 6. SEO
+
+Every public page is prerendered to static HTML at build time with its own title, description, canonical URL, social card and structured data; unknown URLs return a real 404; `sitemap.xml`, `robots.txt` and `llms.txt` are generated from your published content. After deploying, follow **SEO-DEPLOYMENT-GUIDE.md** (environment variables, deploy hooks, Search Console, Bing).
+
+- `SEO-AUDIT.md`: what was wrong and what changed
+- `SEO-IMPLEMENTATION.md`: how it works and where to change it
+- `SEO-KEYWORD-STRATEGY.md`: what each page targets, plus titles and descriptions to copy into the CMS
+- `SEO-DEPLOYMENT-GUIDE.md`: setup steps
+- `SEO-MAINTENANCE.md`: what to do when publishing and each month
+
+`cd client && npm run build && npm run seo:check` validates the build.

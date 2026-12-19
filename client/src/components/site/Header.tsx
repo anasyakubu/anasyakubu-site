@@ -61,7 +61,8 @@ export function Header() {
   const items = (nav?.header || []).filter((i) => i.isVisible !== false);
   const a = theme.announcement;
   const h = theme.header;
-  const mac = typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform);
+  const [mac, setMac] = useState(false);
+  useEffect(() => setMac(/Mac|iPhone|iPad/.test(navigator.platform)), []);
   const flat = items.flatMap((i) => (i.children?.length ? i.children.map((c, k) => ({ key: `${i._id}${k}`, label: c.label, href: c.href })) : [{ key: i._id, label: i.label, href: i.href }]));
 
   return (

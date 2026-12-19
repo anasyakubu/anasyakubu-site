@@ -22,7 +22,7 @@ export const useAdminAuth = () => useContext(AuthContext);
 export function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAdminAuth();
   const location = useLocation();
-  if (loading) return <div className="flex min-h-screen items-center justify-center text-sm text-zinc-500">Checking session…</div>;
+  if (loading) return <div className="flex min-h-screen items-center justify-center bg-paper"><span className="h-6 w-6 animate-spin rounded-full border-2 border-ink/15 border-t-ink" role="status" aria-label="Checking your session" /></div>;
   if (!user) return <Navigate to="/admin/login" replace state={{ from: location.pathname }} />;
   return <>{children}</>;
 }

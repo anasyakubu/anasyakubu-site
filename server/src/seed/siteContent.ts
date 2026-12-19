@@ -12,7 +12,7 @@ export const SEED_PAGES: any[] = [
     "isPublished": true,
     "seo": {
       "title": "",
-      "description": "Anas Yakubu — backend engineer, cloud engineer and software developer from Nigeria.",
+      "description": "Anas Yakubu is a backend and cloud engineer in Kano, Nigeria, building APIs, SaaS products, payment systems and AI-powered developer tools.",
       "image": ""
     },
     "sections": [
@@ -208,8 +208,8 @@ export const SEED_PAGES: any[] = [
     "isHome": false,
     "isPublished": true,
     "seo": {
-      "title": "About",
-      "description": "About Anas Yakubu — backend & cloud engineer, final-year IT student at Bayero University Kano.",
+      "title": "About Anas Yakubu, Backend & Cloud Engineer in Nigeria",
+      "description": "Backend and cloud engineer from Kano, Nigeria, and final-year IT student at Bayero University Kano. How I work, what I use, and what I've built.",
       "image": ""
     },
     "sections": [
@@ -570,8 +570,8 @@ export const SEED_PAGES: any[] = [
     "isHome": false,
     "isPublished": true,
     "seo": {
-      "title": "Work",
-      "description": "Projects by Anas Yakubu — SaaS products, APIs, AI developer tools and community software.",
+      "title": "Projects & Case Studies: SaaS, Payments, AI Tools",
+      "description": "Case studies of SaaS products, payment and messaging infrastructure, AI developer tools and community software built by Anas Yakubu.",
       "image": ""
     },
     "sections": [
@@ -653,8 +653,8 @@ export const SEED_PAGES: any[] = [
     "isHome": false,
     "isPublished": true,
     "seo": {
-      "title": "Services",
-      "description": "Backend development, cloud engineering, APIs, SaaS and AI integration by Anas Yakubu.",
+      "title": "Backend, API & Cloud Engineering Services",
+      "description": "Hire a backend and cloud engineer for APIs, SaaS platforms, cloud infrastructure on AWS, integrations and AI features — scoped, built and maintained.",
       "image": ""
     },
     "sections": [
@@ -778,8 +778,8 @@ export const SEED_PAGES: any[] = [
     "isHome": false,
     "isPublished": true,
     "seo": {
-      "title": "Writing",
-      "description": "Articles and notes on backend engineering, cloud and building real software products.",
+      "title": "Writing on Backend & Cloud Engineering",
+      "description": "Articles on backend engineering, Node.js and Express, cloud deployment and building real software products, from lessons learned in production.",
       "image": ""
     },
     "sections": [
@@ -840,8 +840,8 @@ export const SEED_PAGES: any[] = [
     "isHome": false,
     "isPublished": true,
     "seo": {
-      "title": "Contact",
-      "description": "Get in touch with Anas Yakubu.",
+      "title": "Contact: Hire a Backend & Cloud Engineer",
+      "description": "Contact Anas Yakubu about a backend, API, cloud or SaaS project. Send a message with what you're building, or reach me by email and social links.",
       "image": ""
     },
     "sections": [
@@ -886,8 +886,8 @@ export const SEED_PAGES: any[] = [
     "isHome": false,
     "isPublished": true,
     "seo": {
-      "title": "Book a call",
-      "description": "Book a call with Anas Yakubu.",
+      "title": "Book a Call: Consultations & Architecture Reviews",
+      "description": "Book an intro call, a project consultation or an architecture review with Anas Yakubu. Choose a call type and pick a time that suits you online.",
       "image": ""
     },
     "sections": [
@@ -930,8 +930,8 @@ export const SEED_PAGES: any[] = [
     "isHome": false,
     "isPublished": true,
     "seo": {
-      "title": "Privacy",
-      "description": "How this website collects and uses information.",
+      "title": "Privacy Policy",
+      "description": "How this website collects, uses and protects information from visitors, contact messages, bookings and newsletter sign-ups.",
       "image": ""
     },
     "sections": [

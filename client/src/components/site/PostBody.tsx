@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from "react";
-import hljs from "highlight.js/lib/common";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cx } from "../../lib/utils";
 
 export interface TocItem { id: string; text: string }
@@ -10,14 +9,29 @@ const LABEL: Record<string, string> = { ts: "TypeScript", typescript: "TypeScrip
  * Renders a post body and upgrades it in place: code blocks get syntax highlighting,
  * a language label and a copy button; h2 headings get anchors for the table of contents.
  */
+/** Give every h2 a stable id (used by the table of contents and anchor links). Runs on the server too. */
+function withHeadingIds(html: string) {
+  const used = new Set<string>();
+  return String(html || "").replace(/<h2(\s[^>]*)?>([\s\S]*?)<\/h2>/gi, (m, attrs = "", inner) => {
+    const existing = /\sid="([^"]+)"/.exec(attrs)?.[1];
+    let id = existing || slug(inner.replace(/<[^>]+>/g, "").replace(/&[a-z#0-9]+;/gi, " "));
+    while (used.has(id)) id += "-x";
+    used.add(id);
+    return existing ? m : `<h2 id="${id}"${attrs}>${inner}</h2>`;
+  });
+}
+
 export function PostBody({ html, className, onToc }: { html: string; className?: string; onToc?: (items: TocItem[]) => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  // The article is in the HTML from the start (crawlers and link previews read it); React only
+  // re-applies it when the post changes, so the enhancements below are never overwritten.
+  const body = useMemo(() => ({ __html: withHeadingIds(html) }), [html]);
   useEffect(() => {
     const root = ref.current;
     if (!root) return;
-    // The HTML is set here (not via dangerouslySetInnerHTML) so React never re-applies it over the enhancements below.
-    root.innerHTML = html;
-    root.querySelectorAll<HTMLElement>("pre").forEach((pre) => {
+    let cancelled = false;
+    const blocks = Array.from(root.querySelectorAll<HTMLElement>("pre")).filter((pre) => !pre.closest(".dl-code"));
+    if (blocks.length) void import("highlight.js/lib/common").then(({ default: hljs }) => { if (!cancelled) blocks.forEach((pre) => {
       const code = pre.querySelector("code") || pre;
       const lang = (code.className.match(/language-([\w-]+)/) || [])[1] || "";
       try { if (lang && hljs.getLanguage(lang)) code.innerHTML = hljs.highlight(code.textContent || "", { language: lang }).value; else hljs.highlightElement(code as HTMLElement); } catch { /* leave as plain text */ }
@@ -29,17 +43,14 @@ export function PostBody({ html, className, onToc }: { html: string; className?:
       btn.onclick = () => { navigator.clipboard?.writeText(code.textContent || "").then(() => { btn.textContent = "Copied"; window.setTimeout(() => (btn.textContent = "Copy"), 1600); }); };
       bar.appendChild(btn);
       pre.replaceWith(wrap); wrap.append(bar, pre);
-    });
-    const used = new Set<string>();
+    }); });
     const toc: TocItem[] = [];
-    root.querySelectorAll<HTMLElement>("h2").forEach((h) => {
-      let id = h.id || slug(h.textContent || ""); while (used.has(id)) id += "-x"; used.add(id); h.id = id; h.classList.add("scroll-mt-28");
-      toc.push({ id, text: h.textContent || "" });
-    });
+    root.querySelectorAll<HTMLElement>("h2").forEach((h) => { h.classList.add("scroll-mt-28"); if (h.id) toc.push({ id: h.id, text: h.textContent || "" }); });
     root.querySelectorAll<HTMLAnchorElement>("a[href^='http']").forEach((a) => { a.target = "_blank"; a.rel = "noreferrer"; });
     onToc?.(toc);
-  }, [html, onToc]);
-  return <div ref={ref} className={cx("dl-prose", className)} />;
+    return () => { cancelled = true; };
+  }, [body, onToc]);
+  return <div ref={ref} className={cx("dl-prose", className)} dangerouslySetInnerHTML={body} />;
 }
 
 /** Highlights the heading currently on screen. */

@@ -1,18 +1,21 @@
-import { Link } from "react-router-dom";
-import { Chip, useSeo } from "../components/site/ui";
+import { Link, useLocation } from "react-router-dom";
+import { Chip } from "../components/site/ui";
+import { useSeo } from "../seo/useSeo";
+import { notFoundMeta } from "../seo/meta";
 import { useTheme } from "../theme/ThemeContext";
 import { assetUrl } from "../lib/api";
 
 export default function NotFound() {
-  useSeo("Page not found");
   const { theme } = useTheme();
+  const { pathname } = useLocation();
+  useSeo(notFoundMeta(theme, pathname));
   return (
     <section className="relative flex min-h-[88vh] items-center overflow-hidden pb-16 pt-32">
       <div className="dl-container grid items-center gap-12 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
         <div>
           <p className="dl-eyebrow">Error 404</p>
           <h1 className="dl-h1 mt-7">This page <span className="dl-accent">doesn't exist.</span></h1>
-          <pre className="mt-7 inline-block rounded-[14px] bg-[#0E0E0E] px-4 py-3 font-mono text-[13px] text-[#ECECE8]"><span className="text-[#F2A91E]">GET</span> {window.location.pathname} <span className="text-[#F07C9A]">404 Not Found</span></pre>
+          <pre className="mt-7 inline-block rounded-[14px] bg-[#0E0E0E] px-4 py-3 font-mono text-[13px] text-[#ECECE8]"><span className="text-[#F2A91E]">GET</span> {pathname} <span className="text-[#F07C9A]">404 Not Found</span></pre>
           <p className="dl-lead mt-7">The link may be old or mistyped. These pages are a good place to start.</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <Link to="/" className="group dl-btn-primary">Go to the homepage<Chip /></Link>

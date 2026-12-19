@@ -49,7 +49,7 @@ export default function Messages() {
           {!sel ? <Empty icon={<Mail size={20} />} title="Select a message" text="Pick a message on the left to read it." /> : (
             <div className="flex h-full flex-col">
               <div className="flex flex-wrap items-start justify-between gap-3 border-b border-zinc-100 p-6">
-                <div><div className="flex items-center gap-2"><h2 className="text-lg font-bold text-zinc-950">{sel.subject || "Message"}</h2>{sel.status === "responded" && <Badge tone="green">replied</Badge>}</div><p className="mt-1 text-sm text-zinc-500">From <strong className="text-zinc-800">{sel.name}</strong> · {new Date(sel.createdAt).toLocaleString()}</p></div>
+                <div><div className="flex items-center gap-2"><h2 className="font-heading text-lg tracking-[-.025em] text-zinc-950">{sel.subject || "Message"}</h2>{sel.status === "responded" && <Badge tone="green">replied</Badge>}</div><p className="mt-1 text-sm text-zinc-500">From <strong className="text-zinc-800">{sel.name}</strong> · {new Date(sel.createdAt).toLocaleString()}</p></div>
                 <div className="flex gap-1.5">
                   <a href={`mailto:${sel.email}?subject=${encodeURIComponent(`Re: ${sel.subject}`)}`} onClick={() => setStatus(sel, "responded")} className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-950 px-3.5 py-2 text-[13px] font-semibold text-white hover:bg-zinc-800"><Reply size={15} />Reply</a>
                   <Btn variant="ghost" title={sel.status === "new" ? "Mark as read" : "Mark as unread"} onClick={() => setStatus(sel, sel.status === "new" ? "read" : "new")}>{sel.status === "new" ? <MailOpen size={15} /> : <Mail size={15} />}</Btn>

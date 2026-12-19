@@ -71,7 +71,7 @@ export default function NavManager() {
             </div>
             {menu === "header" && (
               <div className="rounded-md border border-zinc-200 bg-zinc-50/60 p-3">
-                <div className="mb-2 flex items-center justify-between"><span className="text-xs font-semibold uppercase tracking-wide text-zinc-600">Dropdown links</span><Btn variant="ghost" className="!px-2.5 !py-1 text-xs" onClick={() => set({ children: [...(e.children || []), { label: "", href: "/" }] })}><Plus size={13} />Add</Btn></div>
+                <div className="mb-2 flex items-center justify-between"><span className="text-xs font-semibold text-zinc-600">Dropdown links</span><Btn variant="ghost" className="!px-2.5 !py-1 text-xs" onClick={() => set({ children: [...(e.children || []), { label: "", href: "/" }] })}><Plus size={13} />Add</Btn></div>
                 <div className="space-y-2">{(e.children || []).map((c, i) => (
                   <div key={i} className="flex gap-2"><TextInput placeholder="Label" value={c.label} onChange={(ev) => setChild(i, { label: ev.target.value })} /><TextInput placeholder="/link" value={c.href} onChange={(ev) => setChild(i, { href: ev.target.value })} /><button onClick={() => set({ children: (e.children || []).filter((_, idx) => idx !== i) })} className="rounded p-2 text-red-700 hover:bg-red-50"><Trash2 size={15} /></button></div>
                 ))}</div>

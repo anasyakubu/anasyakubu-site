@@ -16,6 +16,7 @@ import { getTheme, updateTheme } from "../controllers/themeController.js";
 import { listMedia, uploadMedia, updateMedia, deleteMedia } from "../controllers/mediaController.js";
 import { listProviders, createProvider, updateProvider, activateProvider, deactivateAll, testProvider, deleteProvider } from "../controllers/storageController.js";
 import { listUsers, createUser, updateUser } from "../controllers/adminUsersController.js";
+import { rebuildOnWrite, rebuildConfigured, triggerRebuild } from "../services/siteRebuild.js";
 
 const r = Router();
 
@@ -39,6 +40,16 @@ function mount(path: string, ctrl: ReturnType<typeof crudFactory>) {
   r.patch(`${path}/:id`, ctrl.update);
   r.delete(`${path}/:id`, ctrl.remove);
 }
+
+// Public content changes rebuild the prerendered site (when SITE_REBUILD_HOOK_URLS is set).
+for (const p of ["/nav", "/posts", "/projects", "/services", "/pages", "/theme"]) r.use(p, rebuildOnWrite);
+r.get("/site/rebuild", (_req, res) => res.json({ configured: rebuildConfigured() }));
+r.post("/site/rebuild", async (_req, res, next) => {
+  try {
+    if (!rebuildConfigured()) return res.status(400).json({ error: "Set SITE_REBUILD_HOOK_URLS on the server to rebuild the site from here." });
+    res.json(await triggerRebuild("manual"));
+  } catch (e) { next(e); }
+});
 
 mount("/nav", crudFactory(NavItem, { searchFields: ["label"] }));
 // Content collections

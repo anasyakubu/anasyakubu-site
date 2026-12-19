@@ -28,7 +28,7 @@ const COLLECTION_KEYS = ["posts", "projects", "services"];
 export default function AdminApp() {
   return (
     <AdminAuthProvider>
-      <Toaster position="top-right" closeButton toastOptions={{ style: { fontFamily: "var(--dl-font-body)", borderRadius: 12 } }} />
+      <Toaster position="top-right" closeButton toastOptions={{ style: { fontFamily: "var(--dl-font-body)", borderRadius: 18, background: "rgb(var(--surface))", color: "rgb(var(--ink))", border: "none", boxShadow: "0 2px 4px rgb(0 0 0 / .06), 0 24px 48px -20px rgb(0 0 0 / .35)" } }} />
       <Routes>
         <Route path="login" element={<Login />} />
         <Route element={<RequireAuth><AdminLayout /></RequireAuth>}>

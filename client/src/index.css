@@ -114,8 +114,8 @@
   .dl-code code { @apply font-mono text-[#ECECE8]; background: none; }
 
   /* Scroll reveal (off for people who prefer less motion, or in settings) */
-  .dl-reveal { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); transition-delay: var(--d, 0ms); }
-  .dl-reveal.is-in, html[data-reveal="off"] .dl-reveal { opacity: 1; transform: none; filter: none; }
+  .js .dl-reveal { opacity: 0; transform: translateY(28px); filter: blur(6px); transition: opacity 1s var(--ease), transform 1s var(--ease), filter 1s var(--ease); transition-delay: var(--d, 0ms); }
+  .js .dl-reveal.is-in, html[data-reveal="off"] .dl-reveal { opacity: 1; transform: none; filter: none; }
   .scrollbar-hidden { scrollbar-width: none; } .scrollbar-hidden::-webkit-scrollbar { display: none; }
 
   /* Thin perspective grid, used on the walls of the hero room */

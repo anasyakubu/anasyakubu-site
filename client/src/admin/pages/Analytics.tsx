@@ -28,7 +28,7 @@ const pct = (a: number, b: number) => (b ? ((a - b) / b) * 100 : null);
 const deviceIcon = (d: string) => d === "mobile" ? <Smartphone size={13} /> : d === "tablet" ? <Tablet size={13} /> : <Monitor size={13} />;
 
 function Panel({ title, children, action, className }: { title: string; children: React.ReactNode; action?: React.ReactNode; className?: string }) {
-  return <Card className={cx("p-5", className)}><div className="mb-4 flex items-center justify-between gap-3"><h2 className="text-sm font-semibold text-zinc-900">{title}</h2>{action}</div>{children}</Card>;
+  return <Card className={cx("p-5", className)}><div className="mb-4 flex items-center justify-between gap-3"><h2 className="font-heading text-[16px] tracking-[-.02em] text-ink">{title}</h2>{action}</div>{children}</Card>;
 }
 
 export default function Analytics() {
@@ -109,12 +109,12 @@ function VisitsTable({ range }: { range: string }) {
   return (
     <Card className="mt-4 overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-zinc-100 p-5">
-        <div><h2 className="text-sm font-semibold text-zinc-900">Recent visits</h2><p className="text-xs text-zinc-500">{rows ? `${fmtNum(rows.total)} page views in this period` : " "}</p></div>
+        <div><h2 className="font-heading text-[16px] tracking-[-.02em] text-ink">Recent visits</h2><p className="text-xs text-zinc-500">{rows ? `${fmtNum(rows.total)} page views in this period` : " "}</p></div>
         <TextInput className="!w-64" placeholder="Filter by page, country or city…" value={q} onChange={(e) => setQ(e.target.value)} />
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[860px] text-left text-[13px]">
-          <thead className="bg-zinc-50 text-[11px] uppercase tracking-wider text-zinc-400"><tr>{["When", "Page", "Location", "Device", "Source", "Time", "IP"].map((h) => <th key={h} className="px-5 py-2.5 font-semibold">{h}</th>)}</tr></thead>
+          <thead className="bg-zinc-50 text-[11px] text-zinc-400"><tr>{["When", "Page", "Location", "Device", "Source", "Time", "IP"].map((h) => <th key={h} className="px-5 py-2.5 font-semibold">{h}</th>)}</tr></thead>
           <tbody className="divide-y divide-zinc-100">
             {(rows?.items || []).map((v) => (
               <tr key={v._id} className="hover:bg-zinc-50/60">

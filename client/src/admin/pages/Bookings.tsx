@@ -52,12 +52,12 @@ export default function Bookings() {
           <div className="space-y-6">
             {groups.map(([date, items]) => (
               <div key={date}>
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">{date === today ? "Today" : fmtDay(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
+                <p className="mb-2 text-xs font-semibold text-zinc-400">{date === today ? "Today" : fmtDay(date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
                 <Card className="divide-y divide-zinc-100">
                   {items.map((b) => (
                     <button key={b._id} onClick={() => setSel(b)} className="flex w-full items-center gap-4 px-5 py-3.5 text-left transition hover:bg-zinc-50/70">
                       <span className="w-16 shrink-0 text-sm font-semibold tabular-nums text-zinc-900">{fmtTime(b.time)}</span>
-                      <span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold text-zinc-900">{b.name}{b.company && <span className="font-normal text-zinc-400"> · {b.company}</span>}</span><span className="block truncate text-xs text-zinc-500">{b.typeLabel} · {b.durationMinutes} min · {b.meetingMode}</span></span>
+                      <span className="min-w-0 flex-1"><span className="block truncate font-heading text-[16px] tracking-[-.02em] text-ink">{b.name}{b.company && <span className="font-normal text-zinc-400"> · {b.company}</span>}</span><span className="block truncate text-xs text-zinc-500">{b.typeLabel} · {b.durationMinutes} min · {b.meetingMode}</span></span>
                       <span className="hidden font-mono text-[11px] text-zinc-400 sm:block">{b.reference}</span>
                       <Badge tone={TONE[b.status]}>{b.status}</Badge>
                     </button>
@@ -94,12 +94,12 @@ function BookingDrawer({ b, onClose, onSaved, onDelete }: { b: Booking; onClose:
       <div className="absolute inset-0 animate-fade bg-zinc-950/30 backdrop-blur-[2px]" onClick={onClose} />
       <aside className="relative flex h-full w-full max-w-md animate-[rise_.35s_cubic-bezier(.22,1,.36,1)] flex-col bg-white shadow-2xl" role="dialog" aria-label={`Booking ${b.reference}`}>
         <div className="flex items-start justify-between gap-3 border-b border-zinc-100 p-5">
-          <div><div className="flex items-center gap-2"><Badge tone={TONE[b.status]}>{b.status}</Badge><button onClick={() => { navigator.clipboard?.writeText(b.reference); toast.success("Reference copied"); }} className="inline-flex items-center gap-1 font-mono text-xs text-zinc-400 hover:text-zinc-700">{b.reference}<Copy size={11} /></button></div><h2 className="mt-2 text-lg font-bold text-zinc-950">{b.name}</h2><p className="text-sm text-zinc-500">{b.typeLabel}</p></div>
+          <div><div className="flex items-center gap-2"><Badge tone={TONE[b.status]}>{b.status}</Badge><button onClick={() => { navigator.clipboard?.writeText(b.reference); toast.success("Reference copied"); }} className="inline-flex items-center gap-1 font-mono text-xs text-zinc-400 hover:text-zinc-700">{b.reference}<Copy size={11} /></button></div><h2 className="mt-2 font-heading text-lg tracking-[-.025em] text-zinc-950">{b.name}</h2><p className="text-sm text-zinc-500">{b.typeLabel}</p></div>
           <button onClick={onClose} className="rounded-lg p-1.5 text-zinc-400 hover:bg-zinc-100" aria-label="Close"><X size={18} /></button>
         </div>
         <div className="flex-1 space-y-5 overflow-y-auto p-5">
-          <div className="rounded-xl border border-zinc-200 bg-zinc-50 p-4">
-            <p className="text-2xl font-bold tracking-tight text-zinc-950">{fmtTime(b.time)}</p>
+          <div className="rounded-2xl shadow-inset bg-zinc-50 p-4">
+            <p className="font-heading text-2xl tracking-[-.025em] tracking-tight text-zinc-950">{fmtTime(b.time)}</p>
             <p className="text-sm text-zinc-600">{fmtDay(b.date, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}</p>
             <p className="mt-1 text-xs text-zinc-400">{b.durationMinutes} minutes · {b.timezone} · booked {timeAgo(b.createdAt)}</p>
           </div>
@@ -112,7 +112,7 @@ function BookingDrawer({ b, onClose, onSaved, onDelete }: { b: Booking; onClose:
             {row(<Timer size={15} />, "Timeline", b.timeline)}
             {row(<Clock size={15} />, "Related service", b.service)}
           </div>
-          {b.message && <div><p className="mb-1.5 text-[11px] text-zinc-400">Message</p><p className="whitespace-pre-wrap rounded-xl border border-zinc-200 p-4 text-sm leading-relaxed text-zinc-700">{b.message}</p></div>}
+          {b.message && <div><p className="mb-1.5 text-[11px] text-zinc-400">Message</p><p className="whitespace-pre-wrap rounded-2xl shadow-inset p-4 text-sm leading-relaxed text-zinc-700">{b.message}</p></div>}
           <Field label="Meeting link" hint="Google Meet / Zoom link — included in the confirmation email"><TextInput value={link} onChange={(e) => setLink(e.target.value)} placeholder="https://meet.google.com/…" /></Field>
           <Field label="Private notes"><TextArea rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="Only visible to your team" /></Field>
           <Toggle checked={notify} onChange={setNotify} label="Email the client when I confirm or cancel" />

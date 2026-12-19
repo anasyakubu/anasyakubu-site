@@ -7,7 +7,7 @@ import { GripVertical } from "lucide-react";
 export function SortableRow({ id, children }: { id: string; children: ReactNode }) {
   const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({ id });
   return (
-    <div ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }} className={`flex items-center gap-2 rounded-md border border-zinc-200 bg-white ${isDragging ? "z-10 shadow-lg" : ""}`}>
+    <div ref={setNodeRef} style={{ transform: CSS.Transform.toString(transform), transition }} className={`flex items-center gap-2 rounded-md bg-surface shadow-inset ${isDragging ? "z-10 shadow-lg" : ""}`}>
       <button {...attributes} {...listeners} aria-label="Drag to reorder" className="cursor-grab touch-none p-3 text-zinc-400 hover:text-zinc-600"><GripVertical size={16} /></button>
       <div className="min-w-0 flex-1 py-2 pr-3">{children}</div>
     </div>

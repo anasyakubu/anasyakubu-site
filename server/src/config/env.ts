@@ -27,6 +27,13 @@ export const env = {
   encryptionKey: process.env.ENCRYPTION_KEY || process.env.JWT_SECRET || "dev-secret-change-me",
   clientUrl: clientUrls[0],
   clientUrls,
+  /** The public site's canonical domain (used in the API's sitemap). Defaults to the first CLIENT_URL. */
+  siteUrl: (process.env.SITE_URL || clientUrls[0] || "").trim().replace(/\/+$/, ""),
+  /**
+   * Deploy hook URLs (Vercel and/or Netlify, comma-separated). The site's pages are prerendered at build
+   * time, so publishing content triggers these to rebuild the site. Optional.
+   */
+  rebuildHooks: list(process.env.SITE_REBUILD_HOOK_URLS),
 
   /**
    * Fallback storage settings, used only when no provider has been configured

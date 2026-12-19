@@ -23,10 +23,10 @@ const lines = (a: string[] = []) => a.join("\n");
 const unlines = (s: string) => s.split("\n").map((x) => x.trim()).filter(Boolean);
 const Grid = ({ children }: { children: ReactNode }) => <div className="grid gap-5 md:grid-cols-2">{children}</div>;
 const Note = ({ children }: { children: ReactNode }) => <p className="rounded-lg bg-zinc-50 px-4 py-3 text-[13px] leading-relaxed text-zinc-600 ring-1 ring-inset ring-zinc-200 md:col-span-2">{children}</p>;
-const H = ({ children }: { children: ReactNode }) => <h3 className="border-t border-zinc-100 pt-5 text-sm font-semibold text-zinc-900 md:col-span-2">{children}</h3>;
+const H = ({ children }: { children: ReactNode }) => <h3 className="border-t border-zinc-100 pt-5 font-heading text-[16px] tracking-[-.02em] text-ink md:col-span-2">{children}</h3>;
 
 function Color({ value, onChange }: { value: string; onChange: (v: string) => void }) {
-  return <div className="flex items-center gap-2"><input type="color" value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#000000"} onChange={(e) => onChange(e.target.value)} className="h-10 w-12 cursor-pointer rounded-lg border border-zinc-200 bg-white p-1" /><TextInput value={value} onChange={(e) => onChange(e.target.value)} className="font-mono" /></div>;
+  return <div className="flex items-center gap-2"><input type="color" value={/^#[0-9a-f]{6}$/i.test(value) ? value : "#000000"} onChange={(e) => onChange(e.target.value)} className="h-10 w-12 cursor-pointer rounded-lg bg-surface shadow-inset p-1" /><TextInput value={value} onChange={(e) => onChange(e.target.value)} className="font-mono" /></div>;
 }
 
 export default function ThemeSettingsPage() {
@@ -66,7 +66,7 @@ export default function ThemeSettingsPage() {
               <Field label="CV / résumé link (optional)"><TextInput value={t.profile.resumeUrl} onChange={(e) => upN("profile", { resumeUrl: e.target.value })} placeholder="https://… or an uploaded PDF" /></Field>
               <div className="space-y-3"><Toggle checked={t.profile.available} onChange={(v) => upN("profile", { available: v })} label="Available for work" />
                 <Field label="Availability text"><TextInput value={t.profile.availabilityText} onChange={(e) => upN("profile", { availabilityText: e.target.value })} /></Field></div>
-              <div className="md:col-span-2 rounded-xl border border-zinc-200 p-4"><ImagePicker generate={false} label="Portrait / illustration" value={t.portrait} onChange={(v) => up({ portrait: v })} hint="Transparent PNG. Used in the hero, CTA banners, 404 page and footer." /></div>
+              <div className="md:col-span-2 rounded-2xl shadow-inset p-4"><ImagePicker generate={false} label="Portrait / illustration" value={t.portrait} onChange={(v) => up({ portrait: v })} hint="Transparent PNG. Used in the hero, CTA banners, 404 page and footer." /></div>
             </Grid>
           )}
 
@@ -75,8 +75,8 @@ export default function ThemeSettingsPage() {
               <Field label="Site name"><TextInput value={t.siteName} onChange={(e) => up({ siteName: e.target.value })} /></Field>
               <Field label="Tagline"><TextInput value={t.tagline} onChange={(e) => up({ tagline: e.target.value })} /></Field>
               <Note>By default the logo is your round mark plus your name, set in the heading font — it adapts to light and dark mode automatically. Upload image logos below only if you want to replace it.</Note>
-              <div className="rounded-xl border border-zinc-200 p-4"><ImagePicker generate={false} label="Image logo — light mode (optional)" value={t.logo} onChange={(v) => up({ logo: v })} hint="Leave empty to use mark + name" /></div>
-              <div className="rounded-xl border border-zinc-200 p-4"><ImagePicker generate={false} label="Image logo — dark mode (optional)" value={t.logoLight} onChange={(v) => up({ logoLight: v })} /></div>
+              <div className="rounded-2xl shadow-inset p-4"><ImagePicker generate={false} label="Image logo — light mode (optional)" value={t.logo} onChange={(v) => up({ logo: v })} hint="Leave empty to use mark + name" /></div>
+              <div className="rounded-2xl shadow-inset p-4"><ImagePicker generate={false} label="Image logo — dark mode (optional)" value={t.logoLight} onChange={(v) => up({ logoLight: v })} /></div>
               <ImagePicker generate={false} label="Round mark / avatar" value={t.mark} onChange={(v) => up({ mark: v })} hint="Square image, shown in a circle: logo, author avatar, admin" />
               <ImagePicker generate={false} label="Favicon" value={t.favicon} onChange={(v) => up({ favicon: v })} hint="Square PNG, at least 64×64" />
             </Grid>
@@ -99,7 +99,7 @@ export default function ThemeSettingsPage() {
               <div className="grid overflow-hidden rounded-xl border-2 border-zinc-950 sm:grid-cols-2" style={{ borderRadius: t.typography.radius + 6 }}>
                 {([["Light", t.colors.paper, "#111010"], ["Dark", t.colors.night, "#F3EEE4"]] as const).map(([label, bg, ink]) => (
                   <div key={label} className="p-6" style={{ background: bg, color: ink }}>
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] opacity-60" style={{ fontFamily: `"${t.fonts.mono}"` }}>{label} mode</p>
+                    <p className="text-[11px] font-semibold tracking-[0.12em] opacity-60" style={{ fontFamily: `"${t.fonts.mono}"` }}>{label} mode</p>
                     <p className="mt-3 text-3xl leading-[1.02]" style={{ fontFamily: `"${t.fonts.heading}"`, fontWeight: Number(t.typography.headingWeight), letterSpacing: "-0.035em" }}>I build software that works <span style={{ background: `linear-gradient(transparent 58%, ${t.colors.sun} 58%, ${t.colors.sun} 92%, transparent 92%)`, color: ink }}>beyond the interface.</span></p>
                     <p className="mt-3 text-sm opacity-70" style={{ fontFamily: `"${t.fonts.body}"` }}>APIs, cloud infrastructure and AI-powered products.</p>
                     <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -147,7 +147,7 @@ export default function ThemeSettingsPage() {
               <H>What people can book</H>
               <div className="space-y-3 md:col-span-2">
                 {b.types.map((x, i) => (
-                  <div key={i} className="grid gap-3 rounded-xl border border-zinc-200 p-4 md:grid-cols-[1fr_1fr_90px_110px_auto]">
+                  <div key={i} className="grid gap-3 rounded-2xl shadow-inset p-4 md:grid-cols-[1fr_1fr_90px_110px_auto]">
                     <TextInput value={x.label} onChange={(e) => setType(i, { label: e.target.value })} placeholder="Label" />
                     <TextInput value={x.key} onChange={(e) => setType(i, { key: e.target.value.replace(/[^a-z0-9-]/gi, "").toLowerCase() })} placeholder="key (for links)" className="font-mono" />
                     <TextInput type="number" value={x.duration} onChange={(e) => setType(i, { duration: Number(e.target.value) })} title="Minutes" />

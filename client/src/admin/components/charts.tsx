@@ -36,22 +36,22 @@ export function AreaChart({ data, height = 220 }: { data: { label: string; pagev
     <div className="relative">
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full overflow-visible" onMouseLeave={() => setHover(null)} role="img" aria-label="Visitors and page views over time">
         <defs>
-          <linearGradient id="gv" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="rgb(var(--dl-primary))" stopOpacity=".22" /><stop offset="100%" stopColor="rgb(var(--dl-primary))" stopOpacity="0" /></linearGradient>
-          <linearGradient id="gp" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="#18181b" stopOpacity=".07" /><stop offset="100%" stopColor="#18181b" stopOpacity="0" /></linearGradient>
+          <linearGradient id="gv" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="rgb(var(--accent))" stopOpacity=".22" /><stop offset="100%" stopColor="rgb(var(--accent))" stopOpacity="0" /></linearGradient>
+          <linearGradient id="gp" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stopColor="rgb(var(--ink))" stopOpacity=".07" /><stop offset="100%" stopColor="rgb(var(--ink))" stopOpacity="0" /></linearGradient>
         </defs>
-        {[0, 1, 2, 3, 4].map((i) => { const v = (nice / 4) * i; return <g key={i}><line x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} stroke="#f4f4f5" /><text x={P.l - 8} y={y(v) + 4} textAnchor="end" fontSize="10" fill="#a1a1aa">{fmtNum(v)}</text></g>; })}
-        <path d={area("pageviews")} fill="url(#gp)" /><path d={path("pageviews")} fill="none" stroke="#d4d4d8" strokeWidth="1.5" />
-        <path d={area("visitors")} fill="url(#gv)" /><path d={path("visitors")} fill="none" stroke="rgb(var(--dl-primary))" strokeWidth="2" strokeLinejoin="round" />
+        {[0, 1, 2, 3, 4].map((i) => { const v = (nice / 4) * i; return <g key={i}><line x1={P.l} x2={W - P.r} y1={y(v)} y2={y(v)} stroke="rgb(var(--ink) / .06)" /><text x={P.l - 8} y={y(v) + 4} textAnchor="end" fontSize="10" fill="rgb(var(--muted))">{fmtNum(v)}</text></g>; })}
+        <path d={area("pageviews")} fill="url(#gp)" /><path d={path("pageviews")} fill="none" stroke="rgb(var(--ink) / .22)" strokeWidth="1.5" />
+        <path d={area("visitors")} fill="url(#gv)" /><path d={path("visitors")} fill="none" stroke="rgb(var(--accent))" strokeWidth="2" strokeLinejoin="round" />
         {data.map((d, i) => (
           <g key={i}>
-            {i % every === 0 && <text x={x(i)} y={H - 6} textAnchor="middle" fontSize="10" fill="#a1a1aa">{d.label}</text>}
+            {i % every === 0 && <text x={x(i)} y={H - 6} textAnchor="middle" fontSize="10" fill="rgb(var(--muted))">{d.label}</text>}
             <rect x={x(i) - (W / data.length) / 2} y={0} width={W / data.length} height={H} fill="transparent" onMouseEnter={() => setHover(i)} />
-            {hover === i && <><line x1={x(i)} x2={x(i)} y1={P.t} y2={y(0)} stroke="#e4e4e7" strokeDasharray="3 3" /><circle cx={x(i)} cy={y(d.visitors)} r="4" fill="white" stroke="rgb(var(--dl-primary))" strokeWidth="2" /></>}
+            {hover === i && <><line x1={x(i)} x2={x(i)} y1={P.t} y2={y(0)} stroke="rgb(var(--ink) / .15)" strokeDasharray="3 3" /><circle cx={x(i)} cy={y(d.visitors)} r="4" fill="rgb(var(--surface))" stroke="rgb(var(--accent))" strokeWidth="2" /></>}
           </g>
         ))}
       </svg>
       {hover !== null && data[hover] && (
-        <div className="pointer-events-none absolute top-2 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs shadow-lg" style={{ left: `min(calc(${(x(hover) / W) * 100}% + 10px), calc(100% - 150px))` }}>
+        <div className="pointer-events-none absolute top-2 rounded-lg bg-surface shadow-inset px-3 py-2 text-xs shadow-lg" style={{ left: `min(calc(${(x(hover) / W) * 100}% + 10px), calc(100% - 150px))` }}>
           <p className="font-semibold text-zinc-900">{data[hover].label}</p>
           <p className="mt-1 flex items-center gap-1.5 text-zinc-600"><span className="h-2 w-2 rounded-full bg-primary" />{data[hover].visitors} visitors</p>
           <p className="flex items-center gap-1.5 text-zinc-600"><span className="h-2 w-2 rounded-full bg-zinc-300" />{data[hover].pageviews} page views</p>

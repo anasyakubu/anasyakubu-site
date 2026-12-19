@@ -97,7 +97,7 @@ export const DEFAULT_PROJECTS: Project[] = [
 
 /* =================================================================== posts */
 const post = (o: Partial<Post> & Pick<Post, "title" | "slug" | "excerpt" | "body">): Post => ({
-  type: "blog", coverImage: "", category: "", tags: [], authorName: "Anas Yakubu", authorRole: "Backend & Cloud Engineer", authorImage: "/brand/mark.png",
+  type: "blog", coverImage: "", category: "", tags: [], authorName: "Anas Yakubu", authorRole: "Backend & Cloud Engineer", authorImage: "/brand/mark-128.png",
   featured: false, status: "published", publishedAt: "2026-09-01", seo, ...o,
 });
 export const DEFAULT_POSTS: Post[] = [

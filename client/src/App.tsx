@@ -1,5 +1,5 @@
-import { lazy, Suspense, useEffect } from "react";
-import { BrowserRouter, Outlet, Route, Routes, useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect, type ReactNode } from "react";
+import { BrowserRouter, Navigate, Outlet, Route, Routes, useLocation, useParams } from "react-router-dom";
 import { ThemeProvider } from "./theme/ThemeContext";
 import { ModeProvider } from "./lib/mode";
 import { PagesProvider } from "./content/PagesContext";
@@ -32,30 +32,50 @@ function PublicLayout() {
   );
 }
 
-export default function App() {
+/** Old post URLs (/blog/x, /articles/x) point to the canonical /writing/x. Hosting also redirects them with a 301. */
+function ToWriting() {
+  const { slug = "" } = useParams();
+  return <Navigate to={`/writing/${slug}`} replace />;
+}
+
+const AdminFallback = <div className="flex min-h-screen items-center justify-center bg-paper"><img src="/brand/mark-128.png" alt="" className="h-12 rounded-full animate-pulse opacity-50" /></div>;
+
+/** Every route. Shared by the browser app and the build-time prerender. */
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/admin/*" element={<Suspense fallback={AdminFallback}><AdminApp /></Suspense>} />
+      <Route element={<PublicLayout />}>
+        <Route path="/" element={<DynamicPage slugOverride="home" />} />
+        <Route path="/home" element={<Navigate to="/" replace />} />
+        <Route path="/services/:slug" element={<ServiceDetail />} />
+        <Route path="/work/:slug" element={<ProjectDetail />} />
+        <Route path="/writing/:slug" element={<PostDetail />} />
+        <Route path="/blog/:slug" element={<ToWriting />} />
+        <Route path="/articles/:slug" element={<ToWriting />} />
+        <Route path="/:slug" element={<DynamicPage />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  );
+}
+
+export function Providers({ children }: { children: ReactNode }) {
   return (
     <ModeProvider>
-    <ThemeProvider>
-      <PagesProvider>
-        <NavProvider>
-          <BrowserRouter>
-            <Routes>
-              <Route path="/admin/*" element={<Suspense fallback={<div className="flex min-h-screen items-center justify-center bg-zinc-50"><img src="/brand/mark.png" alt="" className="h-12 rounded-full animate-pulse opacity-50" /></div>}><AdminApp /></Suspense>} />
-              <Route element={<PublicLayout />}>
-                <Route path="/" element={<DynamicPage slugOverride="home" />} />
-                <Route path="/services/:slug" element={<ServiceDetail />} />
-                <Route path="/work/:slug" element={<ProjectDetail />} />
-                <Route path="/writing/:slug" element={<PostDetail />} />
-                <Route path="/blog/:slug" element={<PostDetail />} />
-                <Route path="/articles/:slug" element={<PostDetail />} />
-                <Route path="/:slug" element={<DynamicPage />} />
-                <Route path="*" element={<NotFound />} />
-              </Route>
-            </Routes>
-          </BrowserRouter>
-        </NavProvider>
-      </PagesProvider>
-    </ThemeProvider>
+      <ThemeProvider>
+        <PagesProvider>
+          <NavProvider>{children}</NavProvider>
+        </PagesProvider>
+      </ThemeProvider>
     </ModeProvider>
+  );
+}
+
+export default function App() {
+  return (
+    <Providers>
+      <BrowserRouter><AppRoutes /></BrowserRouter>
+    </Providers>
   );
 }

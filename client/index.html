@@ -2,28 +2,34 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#F1F1EF" />
+    <!--seo:start-->
+    <title>Anas Yakubu — Backend Engineer · Cloud Engineer · Software Developer</title>
     <meta name="description" content="Anas Yakubu — backend engineer, cloud engineer and software developer from Nigeria. APIs, SaaS products, cloud infrastructure and AI-powered software." />
-    <meta property="og:title" content="Anas Yakubu — Backend, cloud & software" />
-    <meta property="og:description" content="I build software that works beyond the interface: APIs, SaaS products, cloud infrastructure and AI-powered systems." />
-    <meta property="og:type" content="website" />
-    <meta property="og:image" content="/brand/og.jpg" />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="robots" content="noindex, follow" />
+    <!--seo:end-->
+    <!--verification-->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="application-name" content="Anas Yakubu" />
+    <meta name="apple-mobile-web-app-title" content="Anas Yakubu" />
+    <meta name="theme-color" content="#F1F1EF" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!--theme:start-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&family=Funnel+Sans:wght@300..800&family=Geist+Mono:wght@400;500;600&display=swap" />
+    <!--theme:end-->
     <script>
       // Light / dark / system — applied before the first paint so there is no flash.
-      (function () { try { var m = localStorage.getItem("ay-theme"); var d = m === "dark" || (m !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
-        if (d) document.documentElement.classList.add("dark"); document.querySelector("meta[name=theme-color]").content = d ? "#0C0C0C" : "#F1F1EF"; } catch (e) {} })();
+      (function () { var h = document.documentElement; h.classList.add("js"); try { var m = localStorage.getItem("ay-theme"); var d = m === "dark" || (m !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        if (d) h.classList.add("dark"); document.querySelector("meta[name=theme-color]").content = d ? "#0C0C0C" : "#F1F1EF"; } catch (e) {} })();
     </script>
-    <title>Anas Yakubu — Backend, cloud & software</title>
+    <!--data-->
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

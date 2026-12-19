@@ -1,8 +1,27 @@
+# Apache hosting (optional). Pages are prerendered to <path>.html; unknown URLs return 404.
+Options -MultiViews
+ErrorDocument 404 /404.html
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
+  # Old and duplicate URLs
+  RewriteRule ^home/?$ / [R=301,L]
+  RewriteRule ^(blog|articles)/?$ /writing [R=301,L]
+  RewriteRule ^(blog|articles)/(.+)$ /writing/$2 [R=301,L]
+  RewriteRule ^projects/(.+)$ /work/$1 [R=301,L]
+  # Drop trailing slashes and .html extensions
   RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+  RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+  # The admin is a client-side app
+  RewriteRule ^admin(/.*)?$ /app.html [L]
+  # /about -> about.html
+  RewriteCond %{REQUEST_FILENAME}.html -f
+  RewriteRule ^(.+)$ $1.html [L]
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "^app\.html$">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </FilesMatch>
 </IfModule>

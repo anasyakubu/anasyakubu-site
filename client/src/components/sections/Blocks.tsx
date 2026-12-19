@@ -6,7 +6,7 @@ import { Icon } from "../ui/Icon";
 import { BookingWizard } from "../site/Booking";
 import { ContactForm } from "../site/ContactForm";
 import { NewsletterForm } from "../site/Newsletter";
-import { Buttons, Img, Rich, Section, SectionHead, SmartLink, SocialIcons, Title, prefersReducedMotion, useScrollProgress, type SectionData } from "../site/ui";
+import { Buttons, Img, Rich, Section, SectionHead, SmartLink, SocialIcons, Title, prefersReducedMotion, useReducedMotion, useScrollProgress, type SectionData } from "../site/ui";
 
 export { GitHub } from "./GitHub";
 export { Presence } from "./Presence";
@@ -17,9 +17,13 @@ const delay = (i: number, step = 80) => ({ ["--d" as string]: `${i * step}ms` })
 export function CountUp({ value, className }: { value: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   const m = /^([^\d]*)([\d,.]+)(.*)$/.exec(String(value || ""));
-  const [shown, setShown] = useState(m && !prefersReducedMotion() ? `${m[1]}0${m[3]}` : value);
+  // The real number is always in the HTML; it only counts up when it scrolls into view later.
+  const [shown, setShown] = useState(value);
   useEffect(() => {
     if (!m || prefersReducedMotion()) { setShown(value); return; }
+    const el0 = ref.current;
+    if (!el0 || el0.getBoundingClientRect().top < window.innerHeight) { setShown(value); return; }
+    setShown(`${m[1]}0${m[3]}`);
     const target = parseFloat(m[2].replace(/,/g, "")), decimals = (m[2].split(".")[1] || "").length, comma = m[2].includes(",");
     let raf = 0;
     const io = new IntersectionObserver(([e]) => {
@@ -47,7 +51,7 @@ export function Split({ data }: { data: SectionData }) {
   const stats: { value: string; label: string }[] = data.stats || [];
   const cutout = data.imageStyle === "cutout";
   const [ref, p] = useScrollProgress<HTMLDivElement>();
-  const shift = prefersReducedMotion() ? 0 : (p - 0.5) * 40;
+  const shift = useReducedMotion() ? 0 : (p - 0.5) * 40;
   return (
     <Section data={data}>
       <div className="dl-container grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
@@ -99,7 +103,7 @@ export function Statement({ data }: { data: SectionData }) {
     return out;
   }, [data.text]);
   const [ref, p] = useScrollProgress<HTMLDivElement>();
-  const reduced = prefersReducedMotion();
+  const reduced = useReducedMotion();
   const lit = reduced ? 1 : Math.min(1, Math.max(0, (p - 0.18) / 0.4));
   return (
     <Section data={data}>
@@ -139,7 +143,7 @@ export function Marquee({ data }: { data: SectionData }) {
 export function Experience({ data }: { data: SectionData }) {
   const items: { role: string; org: string; period: string; location: string; text: string; points: string; current: boolean }[] = data.items || [];
   const [ref, p] = useScrollProgress<HTMLOListElement>();
-  const fill = prefersReducedMotion() ? 1 : Math.min(1, Math.max(0, (p - 0.2) / 0.55));
+  const fill = useReducedMotion() ? 1 : Math.min(1, Math.max(0, (p - 0.2) / 0.55));
   return (
     <Section data={data}>
       <div className="dl-container grid gap-12 lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.4fr)] lg:gap-20">

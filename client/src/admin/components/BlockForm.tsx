@@ -76,7 +76,7 @@ function ListField({ field: f, value, onChange }: { field: FieldDef; value: any[
   return (
     <div className="rounded-md border border-zinc-200 bg-zinc-50/60 p-3">
       <div className="mb-2 flex items-center justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wide text-zinc-600">{f.label} <span className="font-normal text-zinc-400">({value.length})</span></span>
+        <span className="text-xs font-semibold text-zinc-600">{f.label} <span className="font-normal text-zinc-400">({value.length})</span></span>
         <Btn variant="ghost" className="!px-2.5 !py-1 text-xs" onClick={() => { onChange([...value, emptyItem(sub)]); setOpenIdx(value.length); }}><Plus size={13} />Add</Btn>
       </div>
       {f.hint && <p className="mb-2 text-xs text-zinc-500">{f.hint}</p>}
@@ -112,7 +112,7 @@ function TagsField({ label, hint, value, onChange }: { label: string; hint?: str
   const add = (raw: string) => { const parts = raw.split(",").map((x) => x.trim()).filter(Boolean); if (parts.length) onChange([...value, ...parts.filter((p) => !value.includes(p))]); setDraft(""); };
   return (
     <Field label={label} hint={hint || "Press Enter or comma to add"}>
-      <div className="flex min-h-[40px] flex-wrap items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-2 py-1.5 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10">
+      <div className="flex min-h-[40px] flex-wrap items-center gap-1.5 rounded-lg bg-surface shadow-inset px-2 py-1.5 focus-within:border-primary focus-within:ring-4 focus-within:ring-primary/10">
         {value.map((t, i) => (
           <span key={t + i} className="inline-flex items-center gap-1 rounded-md bg-zinc-100 px-2 py-0.5 text-xs font-medium text-zinc-700">
             {t}<button type="button" onClick={() => onChange(value.filter((_, j) => j !== i))} className="text-zinc-400 hover:text-zinc-900" aria-label={`Remove ${t}`}>×</button>

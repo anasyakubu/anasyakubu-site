@@ -6,7 +6,7 @@ export const DEFAULT_THEME: Theme = {
   tagline: "Backend Engineer · Cloud Engineer · Software Developer",
   logo: "",
   logoLight: "",
-  mark: "/brand/mark.png",
+  mark: "/brand/mark-128.png",
   favicon: "/favicon.png",
   portrait: "/brand/me.png",
   profile: {
@@ -74,6 +74,6 @@ export const DEFAULT_THEME: Theme = {
   seo: {
     metaDescription: "Anas Yakubu — backend engineer, cloud engineer and software developer from Nigeria. APIs, SaaS products, cloud infrastructure and AI-powered software.",
     titleSuffix: "Anas Yakubu",
-    ogImage: "/brand/og.jpg",
+    ogImage: "/og/default.png",
   },
 };

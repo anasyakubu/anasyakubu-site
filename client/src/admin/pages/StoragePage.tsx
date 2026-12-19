@@ -75,7 +75,7 @@ export default function StoragePage() {
         {items.map((p) => (
           <Card key={p._id} className={`p-5 ${p.isActive ? "border-primary ring-1 ring-primary/30" : ""}`}>
             <div className="mb-2 flex items-start justify-between gap-2">
-              <div><div className="flex items-center gap-2 font-semibold">{p.name}{p.isActive && <Badge tone="green">active</Badge>}</div><div className="text-xs uppercase tracking-wide text-zinc-500">{DRIVERS[p.driver].label}</div></div>
+              <div><div className="flex items-center gap-2 font-semibold">{p.name}{p.isActive && <Badge tone="green">active</Badge>}</div><div className="text-xs text-zinc-500">{DRIVERS[p.driver].label}</div></div>
               <div className="flex gap-0.5">
                 <button title="Test connection" onClick={() => test(p)} disabled={busy === "test"} className="rounded p-2 text-zinc-500 hover:text-primary"><Zap size={16} /></button>
                 <button title="Edit" onClick={() => { setEditing(p); setTestMsg(null); }} className="rounded p-2 text-zinc-500 hover:text-primary"><Pencil size={16} /></button>

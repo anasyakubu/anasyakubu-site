@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { api } from "../lib/api";
 import type { Page } from "../lib/types";
 import { DEFAULT_PAGES } from "./defaultSite";
+import { snap } from "./snapshot";
 
 export const PREVIEW_PAGE_KEY = "dl_preview_page";
 
@@ -38,14 +39,17 @@ export function PagesProvider({ children }: { children: ReactNode }) {
 
   const get = useCallback((slug: string): Entry => {
     // Admin "Preview" stores the unsaved draft and opens the page with ?preview=1.
-    if (new URLSearchParams(window.location.search).get("preview") === "1") {
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("preview") === "1") {
       try {
         const raw = localStorage.getItem(PREVIEW_PAGE_KEY);
         const draft = raw ? (JSON.parse(raw) as Page) : null;
         if (draft && (draft.slug === slug || (slug === "home" && draft.isHome))) return { page: draft, status: "ready" };
       } catch { /* ignore */ }
     }
-    return cache[slug] || { page: null, status: "loading" };
+    if (cache[slug]) return cache[slug];
+    const pre = snap<Page>(`page:${slug}`);
+    if (pre !== undefined) return { page: pre, status: pre ? "ready" : "missing" };
+    return { page: null, status: "loading" };
   }, [cache]);
 
   const clear = useCallback(() => setCache({}), []);

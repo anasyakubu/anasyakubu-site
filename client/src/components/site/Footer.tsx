@@ -10,8 +10,10 @@ import type { NavItem } from "../../lib/types";
 /** The time where Anas is, so visitors know when a reply is likely. */
 function LocalTime({ zone, place }: { zone: string; place: string }) {
   const fmt = () => { try { return new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: zone }); } catch { return ""; } };
-  const [t, setT] = useState(fmt);
-  useEffect(() => { const id = window.setInterval(() => setT(fmt()), 15000); return () => window.clearInterval(id); });
+  // Rendered after mount so the prerendered HTML never contains the build machine's time.
+  const [t, setT] = useState("");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { setT(fmt()); const id = window.setInterval(() => setT(fmt()), 15000); return () => window.clearInterval(id); }, [zone]);
   if (!t) return null;
   return <span className="inline-flex items-center gap-2 text-sm text-muted"><span className="font-mono tabular-nums text-ink">{t}</span>in {place}</span>;
 }

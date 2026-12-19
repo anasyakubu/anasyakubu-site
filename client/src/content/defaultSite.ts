@@ -7,8 +7,12 @@ import { getSectionDef } from "./sections";
 
 let n = 0;
 const sec = (type: string, data: Record<string, any> = {}): PageSection => ({ id: `d${++n}`, type, hidden: false, data: { ...(getSectionDef(type)?.defaults || {}), ...data } });
-const page = (title: string, slug: string, description: string, sections: PageSection[], extra: Partial<Page> = {}): Page =>
-  ({ title, slug, isHome: slug === "home", isPublished: true, seo: { title: slug === "home" ? "" : title, description, image: "" }, sections, ...extra });
+/** seoTitle: the <title> for search results (the site name is appended). Keep titles ≤ 60 characters
+ *  and descriptions 120–160, written for a person deciding whether to click. */
+const page = (title: string, slug: string, description: string, sections: PageSection[], extra: Partial<Page> & { seoTitle?: string } = {}): Page => {
+  const { seoTitle, ...rest } = extra;
+  return { title, slug, isHome: slug === "home", isPublished: true, seo: { title: slug === "home" ? "" : seoTitle || title, description, image: "" }, sections, ...rest };
+};
 
 const STACK = [
   { icon: "code-xml", title: "Languages", items: "TypeScript\nJavaScript\nPython\nPHP\nHTML\nCSS" },
@@ -62,8 +66,19 @@ const PROCESS = [
 ];
 const CTA = sec("cta", {});
 
+// Search titles for the main pages (the site name is added after each).
+const SEO_TITLES: Record<string, string> = {
+  about: "About Anas Yakubu, Backend & Cloud Engineer in Nigeria",
+  work: "Projects & Case Studies: SaaS, Payments, AI Tools",
+  services: "Backend, API & Cloud Engineering Services",
+  writing: "Writing on Backend & Cloud Engineering",
+  contact: "Contact: Hire a Backend & Cloud Engineer",
+  book: "Book a Call: Consultations & Architecture Reviews",
+  privacy: "Privacy Policy",
+};
+
 export const DEFAULT_PAGES: Page[] = [
-  page("Home", "home", "Anas Yakubu — backend engineer, cloud engineer and software developer from Nigeria.", [
+  page("Home", "home", "Anas Yakubu is a backend and cloud engineer in Kano, Nigeria, building APIs, SaaS products, payment systems and AI-powered developer tools.", [
     sec("hero", {
       eyebrow: "Backend · Cloud · Software", title: "I build software that works", titleAccent: "beyond the interface.",
       text: "Backend engineer, cloud engineer and software developer from Nigeria — building APIs, scalable systems, cloud infrastructure and AI-powered products that solve real problems.",
@@ -81,7 +96,7 @@ export const DEFAULT_PAGES: Page[] = [
     CTA,
   ]),
 
-  page("About", "about", "About Anas Yakubu — backend & cloud engineer, final-year IT student at Bayero University Kano.", [
+  page("About", "about", "Backend and cloud engineer from Kano, Nigeria, and final-year IT student at Bayero University Kano. How I work, what I use, and what I've built.", [
     sec("pageHero", { eyebrow: "About me", title: "Hi, I'm Anas —", titleAccent: "I build systems, not just screens.",
       text: "I'm a software engineer from Nigeria focused on backend engineering, cloud technologies, APIs, system architecture and full-stack development. I'm completing my B.Sc. in Information Technology at Bayero University Kano while building real products under Daily Labs.",
       primaryLabel: "Get in touch", primaryHref: "/contact", secondaryLabel: "See my work", secondaryHref: "/work", image: "" }),
@@ -98,14 +113,14 @@ export const DEFAULT_PAGES: Page[] = [
     CTA,
   ]),
 
-  page("Work", "work", "Projects by Anas Yakubu — SaaS products, APIs, AI developer tools and community software.", [
+  page("Work", "work", "Case studies of SaaS products, payment and messaging infrastructure, AI developer tools and community software built by Anas Yakubu.", [
     sec("pageHero", { eyebrow: "Work", title: "Things I've", titleAccent: "designed & built.", text: "SaaS products, payment and communication infrastructure, AI-powered developer tools, education platforms and community software." }),
     sec("projects", { _spacing: "flush-top", eyebrow: "", title: "", titleAccent: "", layout: "grid", showFilters: true }),
     sec("github", { _bg: "subtle", eyebrow: "On GitHub", title: "More in", titleAccent: "the open.", intro: "" }),
     CTA,
   ]),
 
-  page("Services", "services", "Backend development, cloud engineering, APIs, SaaS and AI integration by Anas Yakubu.", [
+  page("Services", "services", "Hire a backend and cloud engineer for APIs, SaaS platforms, cloud infrastructure on AWS, integrations and AI features — scoped, built and maintained.", [
     sec("pageHero", { eyebrow: "Services", title: "Need a backend, an API", titleAccent: "or a whole product?", text: "I help teams and founders design, build and ship reliable software — from a single integration to a complete SaaS platform.", primaryLabel: "Book a call", primaryHref: "/book", secondaryLabel: "Send a message", secondaryHref: "/contact" }),
     sec("services", { _spacing: "flush-top", eyebrow: "", title: "", titleAccent: "", layout: "cards" }),
     sec("process", { _bg: "subtle", eyebrow: "How we'll work", title: "From idea", titleAccent: "to production.", steps: PROCESS }),
@@ -118,27 +133,27 @@ export const DEFAULT_PAGES: Page[] = [
     CTA,
   ]),
 
-  page("Writing", "writing", "Articles and notes on backend engineering, cloud and building real software products.", [
+  page("Writing", "writing", "Articles on backend engineering, Node.js and Express, cloud deployment and building real software products, from lessons learned in production.", [
     sec("pageHero", { eyebrow: "Writing", title: "Notes from", titleAccent: "the terminal.", text: "Backend patterns, cloud lessons, product notes and the occasional thing I learned the hard way." }),
     sec("posts", { _spacing: "flush-top", eyebrow: "", title: "", titleAccent: "", mode: "index", limit: 9 }),
     sec("newsletter", { _bg: "subtle" }),
   ]),
 
-  page("Contact", "contact", "Get in touch with Anas Yakubu.", [
+  page("Contact", "contact", "Contact Anas Yakubu about a backend, API, cloud or SaaS project. Send a message with what you're building, or reach me by email and social links.", [
     sec("contact", { eyebrow: "Contact", title: "Let's turn the idea into", titleAccent: "a working system.", intro: "Have a product idea, need a backend API, building a SaaS, or want payments, email, SMS, AI or cloud wired up? Tell me about it.", formTitle: "Send a message" }),
     sec("cta", { style: "green", eyebrow: "Prefer to talk?", title: "Book a", titleAccent: "call instead.", text: "Pick a time that suits you — an intro chat, a project consultation or an architecture review.", primaryLabel: "Book a call", primaryHref: "/book", secondaryLabel: "", secondaryHref: "", showPortrait: true }),
   ]),
 
-  page("Book a call", "book", "Book a call with Anas Yakubu.", [
+  page("Book a call", "book", "Book an intro call, a project consultation or an architecture review with Anas Yakubu. Choose a call type and pick a time that suits you online.", [
     sec("pageHero", { eyebrow: "Book a call", title: "Pick a time", titleAccent: "that suits you.", text: "Choose what you'd like to talk about, then a date and time. You'll get a confirmation email with a calendar invite.", align: "center" }),
     sec("booking", { _spacing: "flush-top", eyebrow: "", title: "", titleAccent: "" }),
   ]),
 
-  page("Privacy", "privacy", "How this website collects and uses information.", [
+  page("Privacy", "privacy", "How this website collects, uses and protects information from visitors, contact messages, bookings and newsletter sign-ups.", [
     sec("pageHero", { title: "Privacy", titleAccent: "" }),
     sec("richText", { _spacing: "flush-top", body: "<p>This page explains what information this website collects and how it's used.</p><h2>Information you give me</h2><p>When you send a message, book a call or subscribe to the newsletter, the details you provide are stored so I can respond and provide what you asked for.</p><h2>Analytics</h2><p>The site records anonymous usage information — pages visited, approximate location (country, region and city derived from your IP address), device and browser — to understand how it's used and improve it.</p><h2>Contact</h2><p>Questions about your data? Use the contact page.</p>" }),
   ]),
-];
+].map((p) => (SEO_TITLES[p.slug] ? { ...p, seo: { ...p.seo, title: SEO_TITLES[p.slug] } } : p));
 
 const nav = (menu: NavItem["menu"], items: [string, string][]): NavItem[] => items.map(([label, href], i) => ({ _id: `${menu}${i}`, label, href, menu, order: i, isVisible: true, children: [] }));
 
