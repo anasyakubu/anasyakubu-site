@@ -69,10 +69,10 @@ export function BookingWizard({ only }: { only?: string[] }) {
   const localHint = start && Intl.DateTimeFormat().resolvedOptions().timeZone !== cfg.timezone ? start.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : "";
 
   return (
-    <div ref={top} className="scroll-mt-28 overflow-hidden rounded-[calc(var(--dl-radius)*1.5)] border border-zinc-200 bg-surface shadow-[0_30px_80px_-40px_rgba(0,0,0,.25)]">
+    <div ref={top} className="scroll-mt-28 overflow-hidden rounded-card bg-surface shadow-card">
       <div className="grid lg:grid-cols-[300px_1fr]">
         {/* Summary rail */}
-        <aside className="relative border-b border-zinc-100 bg-zinc-950 p-7 text-zinc-400 lg:border-b-0 lg:border-r">
+        <aside className="relative m-2 rounded-[calc(var(--dl-radius)*.75)] bg-zinc-950 p-7 text-zinc-400">
           <div className="pointer-events-none absolute inset-0 dl-grid-dark opacity-70" />
           <div className="relative space-y-6">
             <div>
@@ -106,7 +106,7 @@ export function BookingWizard({ only }: { only?: string[] }) {
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {types.map((x) => (
                   <button key={x.key} type="button" onClick={() => { setType(x.key); go(1); }}
-                    className={cx("group flex items-start gap-3.5 rounded-xl border p-4 text-left transition hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-sm", type === x.key ? "border-primary ring-4 ring-primary/10" : "border-zinc-200")}>
+                    className={cx("group flex items-start gap-3.5 rounded-[18px] border p-4 text-left transition duration-300 hover:-translate-y-0.5 hover:border-zinc-400 hover:shadow-sm", type === x.key ? "border-primary ring-4 ring-primary/10" : "border-zinc-200")}>
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-zinc-100 bg-zinc-50 text-ink transition group-hover:bg-ink group-hover:text-white"><Icon name={x.icon} size={18} /></span>
                     <span><span className="block text-sm font-semibold text-ink">{x.label}</span><span className="mt-1 block text-xs leading-relaxed text-zinc-500">{x.description}</span><span className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-zinc-400"><Icon name="clock" size={11} />{x.duration} min</span></span>
                   </button>
@@ -139,7 +139,7 @@ export function BookingWizard({ only }: { only?: string[] }) {
                     <button key={s} type="button" onClick={() => setTime(s)} className={cx("h-10 rounded-lg border text-sm font-medium transition", s === time ? "border-primary bg-primary text-white" : "border-zinc-200 text-zinc-700 hover:border-primary hover:text-primary")}>{fmtTime(s)}</button>
                   ))}
               </div>
-              <div className="mt-8 flex justify-end"><button type="button" disabled={!time} onClick={() => go(2)} className="group dl-btn-primary">Continue<Icon name="arrow-right" size={14} /></button></div>
+              <div className="mt-8 flex justify-end"><button type="button" disabled={!time} onClick={() => go(2)} className="group dl-btn-primary">Continue<span className="dl-btn-chip"><Icon name="arrow-right" size={14} /></span></button></div>
             </div>
           )}
 
@@ -164,7 +164,7 @@ export function BookingWizard({ only }: { only?: string[] }) {
                 )}
                 <div className="sm:col-span-2"><label className="dl-label" htmlFor="b-msg">{type === "product-demo" ? "Which product, and anything we should know?" : "Tell me a little about your project"}</label><textarea id="b-msg" rows={4} className="dl-input resize-y" value={form.message} onChange={(e) => set("message", e.target.value)} /></div>
               </div>
-              {error && <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+              {error && <p className="mt-4 rounded-[14px] bg-rose/10 px-4 py-3 text-sm text-wine dark:text-rose">{error}</p>}
               <div className="mt-8 flex flex-col-reverse items-stretch gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-xs text-zinc-400">I'll only use your details to arrange this meeting.</p>
                 <button type="submit" disabled={busy} className="dl-btn-brand">{busy ? <><Icon name="loader-circle" size={14} className="animate-spin" />Booking…</> : <><Icon name="calendar-check" size={15} />Confirm booking</>}</button>

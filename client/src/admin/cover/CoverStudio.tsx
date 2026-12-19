@@ -97,7 +97,7 @@ export function CoverStudio({ initial, onSaved, saveLabel = "Save & use", inline
   useEffect(() => {
     const f = (document as any).fonts;
     if (!f?.load) { setFontsReady(true); return; }
-    Promise.all(['700 40px "JetBrains Mono"', '800 80px "Bricolage Grotesque"'].map((x) => f.load(x))).catch(() => {}).finally(() => setFontsReady(true));
+    Promise.all(['600 40px "Geist Mono"', '700 80px "Funnel Display"'].map((x) => f.load(x))).catch(() => {}).finally(() => setFontsReady(true));
   }, []);
   useEffect(() => { if (canvas.current) drawCover(canvas.current, o); }, [o, fontsReady]);
   const tpl = TEMPLATES.find((t) => t.key === o.template) || TEMPLATES[0];

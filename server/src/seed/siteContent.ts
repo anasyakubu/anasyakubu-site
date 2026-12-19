@@ -70,7 +70,8 @@ export const SEED_PAGES: any[] = [
               "value": "10+",
               "label": "Products & builds"
             }
-          ]
+          ],
+          "style": "tunnel"
         }
       },
       {
@@ -144,6 +145,27 @@ export const SEED_PAGES: any[] = [
       },
       {
         "id": "d8",
+        "type": "presence",
+        "hidden": false,
+        "data": {
+          "eyebrow": "Remote, worldwide",
+          "title": "Based in Kano.",
+          "titleAccent": "Working wherever you are.",
+          "intro": "I work remotely with founders and teams across time zones, with a few hours of overlap for calls and quick replies.",
+          "pins": [
+            {
+              "label": "Kano, Nigeria",
+              "text": "Home base, West Africa Time (UTC+1)",
+              "lat": 12,
+              "lng": 8.52,
+              "home": true
+            }
+          ],
+          "stats": []
+        }
+      },
+      {
+        "id": "d9",
         "type": "posts",
         "hidden": false,
         "data": {
@@ -192,7 +214,7 @@ export const SEED_PAGES: any[] = [
     },
     "sections": [
       {
-        "id": "d9",
+        "id": "d10",
         "type": "pageHero",
         "hidden": false,
         "data": {
@@ -209,7 +231,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d10",
+        "id": "d11",
         "type": "split",
         "hidden": false,
         "data": {
@@ -230,7 +252,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d11",
+        "id": "d12",
         "type": "marquee",
         "hidden": false,
         "data": {
@@ -241,7 +263,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d12",
+        "id": "d13",
         "type": "features",
         "hidden": false,
         "data": {
@@ -310,7 +332,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d13",
+        "id": "d14",
         "type": "process",
         "hidden": false,
         "data": {
@@ -340,7 +362,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d14",
+        "id": "d15",
         "type": "experience",
         "hidden": false,
         "data": {
@@ -399,7 +421,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d15",
+        "id": "d16",
         "type": "techStack",
         "hidden": false,
         "data": {
@@ -407,6 +429,7 @@ export const SEED_PAGES: any[] = [
           "title": "Tools I",
           "titleAccent": "reach for.",
           "intro": "The technologies I use day to day — and the ones I'm actively going deeper on.",
+          "showOrbit": true,
           "groups": [
             {
               "icon": "code-xml",
@@ -459,7 +482,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d16",
+        "id": "d17",
         "type": "features",
         "hidden": false,
         "data": {
@@ -510,7 +533,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d17",
+        "id": "d18",
         "type": "statement",
         "hidden": false,
         "data": {
@@ -553,7 +576,7 @@ export const SEED_PAGES: any[] = [
     },
     "sections": [
       {
-        "id": "d18",
+        "id": "d19",
         "type": "pageHero",
         "hidden": false,
         "data": {
@@ -570,7 +593,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d19",
+        "id": "d20",
         "type": "projects",
         "hidden": false,
         "data": {
@@ -588,7 +611,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d20",
+        "id": "d21",
         "type": "github",
         "hidden": false,
         "data": {
@@ -636,7 +659,7 @@ export const SEED_PAGES: any[] = [
     },
     "sections": [
       {
-        "id": "d21",
+        "id": "d22",
         "type": "pageHero",
         "hidden": false,
         "data": {
@@ -653,7 +676,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d22",
+        "id": "d23",
         "type": "services",
         "hidden": false,
         "data": {
@@ -670,7 +693,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d23",
+        "id": "d24",
         "type": "process",
         "hidden": false,
         "data": {
@@ -700,7 +723,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d24",
+        "id": "d25",
         "type": "faq",
         "hidden": false,
         "data": {
@@ -761,7 +784,7 @@ export const SEED_PAGES: any[] = [
     },
     "sections": [
       {
-        "id": "d25",
+        "id": "d26",
         "type": "pageHero",
         "hidden": false,
         "data": {
@@ -778,7 +801,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d26",
+        "id": "d27",
         "type": "posts",
         "hidden": false,
         "data": {
@@ -796,7 +819,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d27",
+        "id": "d28",
         "type": "newsletter",
         "hidden": false,
         "data": {
@@ -823,7 +846,7 @@ export const SEED_PAGES: any[] = [
     },
     "sections": [
       {
-        "id": "d28",
+        "id": "d29",
         "type": "contact",
         "hidden": false,
         "data": {
@@ -837,7 +860,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d29",
+        "id": "d30",
         "type": "cta",
         "hidden": false,
         "data": {
@@ -869,7 +892,7 @@ export const SEED_PAGES: any[] = [
     },
     "sections": [
       {
-        "id": "d30",
+        "id": "d31",
         "type": "pageHero",
         "hidden": false,
         "data": {
@@ -886,7 +909,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d31",
+        "id": "d32",
         "type": "booking",
         "hidden": false,
         "data": {
@@ -913,7 +936,7 @@ export const SEED_PAGES: any[] = [
     },
     "sections": [
       {
-        "id": "d32",
+        "id": "d33",
         "type": "pageHero",
         "hidden": false,
         "data": {
@@ -930,7 +953,7 @@ export const SEED_PAGES: any[] = [
         }
       },
       {
-        "id": "d33",
+        "id": "d34",
         "type": "richText",
         "hidden": false,
         "data": {

@@ -1,9 +1,9 @@
-import { useCallback, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { fmtDate, readingMinutes, useEntry, useList, usePost } from "../content/collections";
 import { getSectionDef } from "../content/sections";
 import { Icon } from "../components/ui/Icon";
-import { Arrow, Img, Rich, Skeleton, StatusPill, useSeo } from "../components/site/ui";
+import { Arrow, Chip, Img, Rich, Skeleton, StatusPill, prefersReducedMotion, useScrollProgress, useSeo } from "../components/site/ui";
 import { PostCard, ProjectCard, ServiceCard } from "../components/sections/Collections";
 import { Cta, Newsletter } from "../components/sections/Blocks";
 import { PostBody, useActiveHeading, type TocItem } from "../components/site/PostBody";
@@ -15,27 +15,27 @@ import NotFound from "./NotFound";
 
 const CTA = { ...getSectionDef("cta")!.defaults };
 function Shell({ children, className }: { children: ReactNode; className?: string }) {
-  return <section className={cx("grain relative pb-14 pt-12 lg:pt-16", className)}><div className="dl-container relative z-[2]">{children}</div></section>;
+  return <section className={cx("relative pb-14 pt-32 lg:pt-40", className)}><div className="dl-container">{children}</div></section>;
 }
 function Crumbs({ items }: { items: [string, string?][] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-muted">
-      {items.map(([label, href], i) => <span key={i} className="flex items-center gap-1.5">{i > 0 && <span>/</span>}{href ? <Link to={href} className="hover:text-ink">{label}</Link> : <span className="text-ink">{label}</span>}</span>)}
+    <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-1.5 text-[13px] text-muted">
+      {items.map(([label, href], i) => <span key={i} className="flex items-center gap-1.5">{i > 0 && <Icon name="chevron-right" size={13} className="opacity-50" />}{href ? <Link to={href} className="transition hover:text-ink">{label}</Link> : <span className="text-ink">{label}</span>}</span>)}
     </nav>
   );
 }
-const Loading = () => <Shell><Skeleton className="h-6 w-40" /><Skeleton className="mt-6 h-20 w-3/4" /><Skeleton className="mt-8 h-80 w-full" /></Shell>;
+const Loading = () => <Shell><Skeleton className="h-6 w-40" /><Skeleton className="mt-6 h-24 w-3/4" /><Skeleton className="mt-8 h-96 w-full" /></Shell>;
 function Related({ title, href, children }: { title: string; href: string; children: ReactNode }) {
   return (
-    <section className="tone-subtle grain border-t-2 border-ink py-20">
-      <div className="dl-container relative z-[2]">
-        <div className="mb-10 flex items-end justify-between gap-6"><h2 className="dl-h2">{title}</h2><Link to={href} className="group dl-btn-secondary hidden sm:inline-flex">See all<Arrow /></Link></div>
+    <section className="py-24">
+      <div className="dl-container">
+        <div className="mb-10 flex items-end justify-between gap-6"><h2 className="dl-h2">{title}</h2><Link to={href} className="group dl-btn-secondary hidden sm:inline-flex">See all<Arrow className="transition group-hover:rotate-45" /></Link></div>
         {children}
       </div>
     </section>
   );
 }
-const Block = ({ label, children }: { label: string; children: ReactNode }) => <div className="dl-reveal"><p className="dl-eyebrow">{label}</p><div className="mt-4">{children}</div></div>;
+const Block = ({ label, children }: { label: string; children: ReactNode }) => <div className="dl-reveal"><p className="dl-eyebrow">{label}</p><div className="mt-6">{children}</div></div>;
 
 /* --------------------------------------------------------------- service --- */
 export function ServiceDetail() {
@@ -50,29 +50,42 @@ export function ServiceDetail() {
     <>
       <Shell>
         <Crumbs items={[["Home", "/"], ["Services", "/services"], [s.title]]} />
-        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+        <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <div>
-            <span className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-ink bg-sun text-[#111010] shadow-hard-sm"><Icon name={s.icon} size={24} strokeWidth={2} /></span>
-            <h1 className="dl-h1 mt-6">{s.title}</h1>
-            <p className="dl-lead mt-6">{s.summary}</p>
-            <div className="mt-8 flex flex-wrap gap-3"><Link to={`/book?type=${s.bookingType || "project"}`} className="group dl-btn-primary">Book a call about this<Arrow /></Link><Link to="/contact" className="dl-btn-secondary">Send a message</Link></div>
+            <span className="flex h-14 w-14 items-center justify-center rounded-[16px] bg-ink text-paper animate-pop"><Icon name={s.icon} size={24} strokeWidth={1.7} /></span>
+            <h1 className="dl-h1 mt-8 animate-rise">{s.title}</h1>
+            <p className="dl-lead mt-6 animate-rise [animation-delay:100ms]">{s.summary}</p>
+            <div className="mt-9 flex flex-wrap gap-3 animate-rise [animation-delay:200ms]"><Link to={`/book?type=${s.bookingType || "project"}`} className="group dl-btn-primary">Book a call about this<Chip /></Link><Link to="/contact" className="dl-btn-secondary">Send a message</Link></div>
           </div>
-          <aside className="dl-card-hard p-6">
-            {s.startingPrice && <div className="border-b-2 border-dashed border-ink/20 pb-4"><p className="font-mono text-[11px] uppercase tracking-wider text-muted">Starting from</p><p className="font-heading text-3xl font-extrabold">{s.startingPrice}</p></div>}
-            {s.duration && <div className="border-b-2 border-dashed border-ink/20 py-4"><p className="font-mono text-[11px] uppercase tracking-wider text-muted">Typical timeline</p><p className="font-semibold">{s.duration}</p></div>}
-            {s.deliverables?.length > 0 && <div className="pt-4"><p className="font-mono text-[11px] uppercase tracking-wider text-muted">You get</p><ul className="mt-3 space-y-2">{s.deliverables.map((d) => <li key={d} className="flex gap-2 text-[15px]"><Icon name="check" size={17} strokeWidth={2.6} className="mt-0.5 shrink-0 text-primary dark:text-sun" />{d}</li>)}</ul></div>}
+          <aside className="dl-card p-7 animate-pop [animation-delay:150ms]">
+            {s.startingPrice && <div className="border-b border-ink/[.07] pb-5"><p className="text-[13px] text-muted">Starting from</p><p className="mt-1 font-heading text-[2.2rem] font-medium tracking-[-0.04em]">{s.startingPrice}</p></div>}
+            {s.duration && <div className="border-b border-ink/[.07] py-5"><p className="text-[13px] text-muted">Typical timeline</p><p className="mt-1 font-medium">{s.duration}</p></div>}
+            {s.deliverables?.length > 0 && <div className={cx((s.startingPrice || s.duration) && "pt-5")}><p className="text-[13px] text-muted">What you get</p><ul className="mt-3 space-y-2.5">{s.deliverables.map((d) => <li key={d} className="flex gap-2.5 text-[15px]"><Icon name="check" size={17} strokeWidth={2.2} className="mt-0.5 shrink-0 text-accent" />{d}</li>)}</ul></div>}
           </aside>
         </div>
       </Shell>
-      <section className="border-t-2 border-ink py-16">
+      <section className="border-t border-ink/10 py-20">
         <div className="dl-container grid gap-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
           <Rich html={s.body} />
-          {s.features?.length > 0 && <Block label="What's included"><div className="flex flex-wrap gap-2">{s.features.map((f) => <span key={f} className="dl-chip !text-[12px]">{f}</span>)}</div></Block>}
+          {s.features?.length > 0 && <Block label="What's included"><div className="flex flex-wrap gap-1.5">{s.features.map((f) => <span key={f} className="dl-chip !text-[13.5px]">{f}</span>)}</div></Block>}
         </div>
       </section>
-      {all && all.length > 1 && <Related title="Other services" href="/services"><div className="grid gap-6 md:grid-cols-3">{all.filter((x) => x.slug !== s.slug).slice(0, 3).map((x, i) => <ServiceCard key={x.slug} s={x} i={i} />)}</div></Related>}
+      {all && all.length > 1 && <Related title="Other services" href="/services"><div className="grid gap-4 md:grid-cols-3">{all.filter((x) => x.slug !== s.slug).slice(0, 3).map((x, i) => <ServiceCard key={x.slug} s={x} i={i} />)}</div></Related>}
       <Cta data={CTA} />
     </>
+  );
+}
+
+/** The cover starts tilted back like a screen on a desk and lies flat as you scroll to it. */
+function TiltCover({ src, alt }: { src: string; alt: string }) {
+  const [ref, p] = useScrollProgress<HTMLDivElement>();
+  const t = prefersReducedMotion() ? 1 : Math.min(1, p * 2.4);
+  return (
+    <div ref={ref} className="dl-container" style={{ perspective: "1600px" }}>
+      <div className="overflow-hidden rounded-card bg-sunken shadow-lift" style={{ transform: `rotateX(${(1 - t) * 24}deg) scale(${0.9 + t * 0.1})`, transformOrigin: "50% 100%" }}>
+        <Img src={src} alt={alt} eager className="aspect-[16/8.5] w-full object-cover" />
+      </div>
+    </div>
   );
 }
 
@@ -90,55 +103,75 @@ export function ProjectDetail() {
   const next = all && all.length > 1 ? all[(idx + 1) % all.length] : null;
   return (
     <>
-      <Shell className="!pb-10">
+      <Shell className="!pb-12">
         <Crumbs items={[["Home", "/"], ["Work", "/work"], [p.title]]} />
-        <div className="flex flex-wrap items-center gap-2">{p.status && <StatusPill status={p.status} />}{p.services?.map((s) => <span key={s} className="dl-chip">{s}</span>)}</div>
-        <h1 className="dl-h1 mt-6 max-w-5xl">{p.title}</h1>
-        <p className="dl-lead mt-6 max-w-3xl">{p.summary}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer" className="group dl-btn-primary"><Icon name="globe" size={16} />Visit the live site<Arrow /></a>}
-          {p.repoUrl && <a href={p.repoUrl} target="_blank" rel="noreferrer" className="dl-btn-secondary"><Icon name="github" size={16} />Source code</a>}
+        <div className="grid items-end gap-10 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <div>
+            <div className="flex flex-wrap items-center gap-2 animate-rise">{p.status && <StatusPill status={p.status} />}{p.services?.map((s) => <span key={s} className="dl-chip">{s}</span>)}</div>
+            <h1 className="dl-h1 mt-7 max-w-5xl animate-rise [animation-delay:80ms]">{p.title}</h1>
+          </div>
+          <div className="animate-rise [animation-delay:160ms]">
+            <p className="text-[1.08rem] leading-relaxed text-muted">{p.summary}</p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer" className="group dl-btn-primary">Visit the live site<Chip /></a>}
+              {p.repoUrl && <a href={p.repoUrl} target="_blank" rel="noreferrer" className="dl-btn-secondary"><Icon name="github" size={16} />Source code</a>}
+            </div>
+          </div>
         </div>
       </Shell>
-      <div className="dl-container">
-        <div className="overflow-hidden rounded-[calc(var(--dl-radius)*1.6)] border-2 border-ink shadow-hard-lg"><Img src={p.coverImage} alt={p.title} eager className="aspect-[16/8.5] w-full object-cover" /></div>
-        {facts.length > 0 && (
-          <dl className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-[var(--dl-radius)] border-2 border-ink bg-ink lg:grid-cols-4">
-            {facts.map(([k, v]) => <div key={k} className="bg-surface p-5"><dt className="font-mono text-[10px] uppercase tracking-wider text-muted">{k}</dt><dd className="mt-1 font-semibold">{v}</dd></div>)}
+      <TiltCover src={p.coverImage} alt={p.title} />
+      {facts.length > 0 && (
+        <div className="dl-container">
+          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
+            {facts.map(([k, v]) => <div key={k} className="border-t border-ink/15 pt-4"><dt className="text-[13px] text-muted">{k}</dt><dd className="mt-1 font-medium">{v}</dd></div>)}
           </dl>
-        )}
-      </div>
-      <section className="py-16 lg:py-20">
-        <div className="dl-container grid gap-14 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-          <div className="space-y-14">
+        </div>
+      )}
+      <section className="py-20 lg:py-28">
+        <div className="dl-container grid gap-16 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+          <div className="space-y-16">
             {p.challenge && <Block label="The problem"><Rich html={p.challenge} /></Block>}
             {p.solution && <Block label="What I built"><Rich html={p.solution} /></Block>}
             {p.results && <Block label="Outcome"><Rich html={p.results} /></Block>}
           </div>
           <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start">
-            {p.metrics?.length > 0 && <div className="dl-card-hard grid grid-cols-2 gap-5 p-6">{p.metrics.map((m) => <div key={m.label}><p className="font-heading text-3xl font-extrabold tracking-tight">{m.value}</p><p className="font-mono text-[10px] uppercase tracking-wider text-muted">{m.label}</p></div>)}</div>}
-            {p.stack?.length > 0 && <Block label="Stack"><div className="flex flex-wrap gap-1.5">{p.stack.map((t) => <span key={t} className="rounded-lg border-[1.5px] border-ink/70 bg-surface px-2.5 py-1 font-mono text-[12px]">{t}</span>)}</div></Block>}
-            {p.testimonial?.quote && <figure className="rounded-[var(--dl-radius)] border-2 border-ink bg-sun p-6 text-[#111010] shadow-hard"><blockquote className="font-heading text-lg font-bold leading-snug">“{p.testimonial.quote}”</blockquote><figcaption className="mt-4 text-sm">{p.testimonial.author}{p.testimonial.role && ` · ${p.testimonial.role}`}</figcaption></figure>}
+            {p.metrics?.length > 0 && <div className="dl-card grid grid-cols-2 gap-6 p-7">{p.metrics.map((m) => <div key={m.label}><p className="font-heading text-[2.2rem] font-medium leading-none tracking-[-0.045em]">{m.value}</p><p className="mt-2 text-[13px] text-muted">{m.label}</p></div>)}</div>}
+            {p.stack?.length > 0 && <Block label="Stack"><div className="flex flex-wrap gap-1.5">{p.stack.map((t) => <span key={t} className="dl-chip !bg-surface !text-[13px] shadow-inset">{t}</span>)}</div></Block>}
+            {p.testimonial?.quote && <figure className="tone-ink rounded-card p-7"><blockquote className="font-heading text-[1.2rem] font-medium leading-snug tracking-[-0.02em]">“{p.testimonial.quote}”</blockquote><figcaption className="mt-5 text-sm text-muted">{p.testimonial.author}{p.testimonial.role && `, ${p.testimonial.role}`}</figcaption></figure>}
           </aside>
         </div>
       </section>
       {p.gallery?.length > 0 && (
-        <section className="pb-20"><div className="dl-container grid gap-6 md:grid-cols-2">
-          {p.gallery.map((g, i) => <figure key={i} className={cx("dl-reveal", i % 3 === 0 && "md:col-span-2")}><Img src={g.image} alt={g.caption} className="w-full rounded-[var(--dl-radius)] border-2 border-ink object-cover shadow-hard" />{g.caption && <figcaption className="mt-3 font-mono text-xs text-muted">{g.caption}</figcaption>}</figure>)}
+        <section className="pb-24"><div className="dl-container grid gap-4 md:grid-cols-2">
+          {p.gallery.map((g, i) => <figure key={i} className={cx("dl-reveal", i % 3 === 0 && "md:col-span-2")}><Img src={g.image} alt={g.caption} className="w-full rounded-card object-cover shadow-card" />{g.caption && <figcaption className="mt-3 text-[13px] text-muted">{g.caption}</figcaption>}</figure>)}
         </div></section>
       )}
       {next && (
-        <Link to={`/work/${next.slug}`} className="tone-ink grain group block border-y-2 border-ink">
-          <div className="dl-container relative z-[2] flex items-center justify-between gap-6 py-14">
-            <div><p className="dl-eyebrow">Next project</p><p className="mt-3 font-heading text-4xl font-extrabold tracking-tight transition group-hover:translate-x-2 sm:text-6xl">{next.title}</p></div>
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-sun text-[#111010] transition group-hover:rotate-[-45deg]"><Icon name="arrow-right" size={26} strokeWidth={2.4} /></span>
-          </div>
-        </Link>
+        <div className="dl-container">
+          <Link to={`/work/${next.slug}`} className="tone-ink group relative block overflow-hidden rounded-card">
+            <Img src={next.coverImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30 grayscale transition duration-[1200ms] group-hover:scale-105 group-hover:opacity-50 group-hover:grayscale-0" />
+            <div className="relative flex items-center justify-between gap-6 p-8 sm:p-14">
+              <div><p className="text-sm text-muted">Next project</p><p className="mt-3 font-heading text-[2.6rem] font-medium leading-none tracking-[-0.05em] transition duration-700 group-hover:translate-x-2 sm:text-[4.5rem]">{next.title}</p></div>
+              <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition duration-500 group-hover:-rotate-45"><Icon name="arrow-right" size={24} /></span>
+            </div>
+          </Link>
+        </div>
       )}
-      {all && all.length > 2 && <Related title="More work" href="/work"><div className="grid gap-6 md:grid-cols-3">{all.filter((x) => x.slug !== p.slug && x.slug !== next?.slug).slice(0, 3).map((x, i) => <ProjectCard key={x.slug} p={x} i={i} />)}</div></Related>}
+      {all && all.length > 2 && <Related title="More work" href="/work"><div className="grid gap-4 md:grid-cols-3">{all.filter((x) => x.slug !== p.slug && x.slug !== next?.slug).slice(0, 3).map((x, i) => <ProjectCard key={x.slug} p={x} i={i} />)}</div></Related>}
       <Cta data={CTA} />
     </>
   );
+}
+
+/** Thin bar across the top showing how far through the article you are. */
+function ReadingProgress() {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    const on = () => { const h = document.documentElement; setP(Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight))); };
+    on(); window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, []);
+  return <div aria-hidden className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-accent" style={{ transform: `scaleX(${p})` }} />;
 }
 
 /* ------------------------------------------------------------------ post --- */
@@ -160,54 +193,52 @@ export function PostDetail() {
     ["linkedin", `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`, "Share on LinkedIn"],
     ["message-circle", `https://wa.me/?text=${encodeURIComponent(`${p.title} ${url}`)}`, "Share on WhatsApp"],
   ];
+  const btn = "flex h-10 w-10 items-center justify-center rounded-full bg-surface shadow-inset transition hover:bg-ink hover:text-paper";
   return (
     <>
+      <ReadingProgress />
       <article>
         <Shell>
-          <div className="mx-auto max-w-4xl">
-            <Crumbs items={[["Home", "/"], ["Writing", "/writing"], [p.category || (p.type === "article" ? "Article" : "Blog")]]} />
-            <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-muted">
-              <span className={cx("dl-sticker !py-0.5", p.type === "article" ? "bg-rose" : "bg-sun")}>{p.type === "article" ? "Article" : "Blog"}</span>
-              <span>{fmtDate(p.publishedAt)}</span><span>·</span><span>{p.readingMinutes || readingMinutes(p.body)} min read</span>{typeof p.views === "number" && p.views > 0 && <><span>·</span><span>{p.views.toLocaleString()} reads</span></>}
-            </div>
-            <h1 className="mt-6 text-[2.5rem] leading-[1.02] sm:text-6xl lg:text-[4.2rem]">{p.title}</h1>
-            {p.excerpt && <p className="dl-lead mt-6 !max-w-3xl !text-xl">{p.excerpt}</p>}
-            <div className="mt-8 flex items-center gap-3">
-              <Img src={p.authorImage || theme.mark} alt="" className="h-12 w-12 rounded-full border-2 border-ink bg-primary object-cover" />
-              <div><p className="font-semibold">{p.authorName || theme.profile?.name}</p><p className="text-sm text-muted">{p.authorRole || theme.profile?.role}</p></div>
+          <div className="mx-auto max-w-4xl text-center">
+            <div className="flex justify-center"><Crumbs items={[["Writing", "/writing"], [p.category || (p.type === "article" ? "Article" : "Blog")]]} /></div>
+            <h1 className="animate-rise text-[2.6rem] leading-[1.02] tracking-[-0.045em] sm:text-[3.8rem] lg:text-[4.6rem]">{p.title}</h1>
+            {p.excerpt && <p className="dl-lead mx-auto mt-7 !max-w-2xl animate-rise [animation-delay:100ms]">{p.excerpt}</p>}
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[14px] text-muted animate-rise [animation-delay:180ms]">
+              <span className="flex items-center gap-2.5"><Img src={p.authorImage || theme.mark} alt="" className="h-9 w-9 rounded-full bg-primary object-cover" /><span className="font-medium text-ink">{p.authorName || theme.profile?.name}</span></span>
+              <span>{fmtDate(p.publishedAt)}</span><span>{p.readingMinutes || readingMinutes(p.body)} min read</span>{typeof p.views === "number" && p.views > 0 && <span>{p.views.toLocaleString()} reads</span>}
             </div>
           </div>
         </Shell>
-        {p.coverImage && <div className="dl-container max-w-5xl"><Img src={p.coverImage} alt="" eager className="aspect-[16/8] w-full rounded-[calc(var(--dl-radius)*1.5)] border-2 border-ink object-cover shadow-hard-lg" /></div>}
-        <div className="dl-container grid max-w-6xl gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_220px]">
+        {p.coverImage && <div className="dl-container max-w-6xl"><Img src={p.coverImage} alt="" eager className="aspect-[16/8] w-full rounded-card object-cover shadow-card" /></div>}
+        <div className="dl-container grid max-w-6xl gap-12 py-16 lg:grid-cols-[minmax(0,1fr)_220px] lg:py-20">
           <div className="mx-auto w-full max-w-3xl">
             <PostBody html={p.body} onToc={onToc} />
-            {p.tags?.length > 0 && <div className="mt-14 flex flex-wrap gap-1.5 border-t-2 border-dashed border-ink/20 pt-8">{p.tags.map((t) => <span key={t} className="dl-chip">#{t}</span>)}</div>}
-            <div className="mt-10 flex items-center gap-4 rounded-[var(--dl-radius)] border-2 border-ink bg-surface p-5 shadow-hard">
-              <img src={assetUrl(theme.mark)} alt="" className="h-16 w-16 shrink-0 rounded-full border-2 border-ink" />
-              <div><p className="font-heading text-lg font-bold">Written by {theme.profile?.name}</p><p className="text-sm text-muted">{theme.tagline}</p><Link to="/about" className="mt-1 inline-flex items-center gap-1 text-sm font-semibold underline decoration-sun decoration-2 underline-offset-4">More about me<Arrow /></Link></div>
+            {p.tags?.length > 0 && <div className="mt-14 flex flex-wrap gap-1.5 border-t border-ink/10 pt-8">{p.tags.map((t) => <span key={t} className="dl-chip">#{t}</span>)}</div>}
+            <div className="dl-card mt-10 flex items-center gap-5 p-6">
+              <img src={assetUrl(theme.mark)} alt="" className="h-16 w-16 shrink-0 rounded-full bg-primary" />
+              <div><p className="font-heading text-lg font-medium tracking-[-0.02em]">Written by {theme.profile?.name}</p><p className="text-sm text-muted">{theme.tagline}</p><Link to="/about" className="dl-link mt-1.5 inline-block text-sm font-medium">More about me</Link></div>
             </div>
           </div>
           <aside className="space-y-8 lg:sticky lg:top-28 lg:self-start">
             {toc.length > 1 && (
               <nav aria-label="On this page" className="hidden lg:block">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-muted">On this page</p>
-                <ul className="mt-3 space-y-1 border-l-2 border-ink/15">
-                  {toc.map((t) => <li key={t.id}><a href={`#${t.id}`} className={cx("-ml-[2px] block border-l-2 py-1 pl-3 text-[13px] leading-snug transition", active === t.id ? "border-ink font-semibold text-ink" : "border-transparent text-muted hover:text-ink")}>{t.text}</a></li>)}
+                <p className="text-[13px] text-muted">On this page</p>
+                <ul className="mt-3 space-y-0.5 border-l border-ink/10">
+                  {toc.map((t) => <li key={t.id}><a href={`#${t.id}`} className={cx("-ml-px block border-l py-1.5 pl-3.5 text-[13.5px] leading-snug transition", active === t.id ? "border-ink font-medium text-ink" : "border-transparent text-muted hover:text-ink")}>{t.text}</a></li>)}
                 </ul>
               </nav>
             )}
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-muted">Share</p>
+              <p className="text-[13px] text-muted">Share</p>
               <div className="mt-3 flex gap-2">
-                {share.map(([icon, href, label]) => <a key={icon} href={href} target="_blank" rel="noreferrer" aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-surface transition hover:bg-sun hover:text-[#111010]"><Icon name={icon} size={16} /></a>)}
-                <button type="button" aria-label="Copy link" onClick={() => { navigator.clipboard?.writeText(url).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1800); }); }} className="flex h-10 w-10 items-center justify-center rounded-full border-2 border-ink bg-surface transition hover:bg-sun hover:text-[#111010]"><Icon name={copied ? "check" : "link"} size={16} /></button>
+                {share.map(([icon, href, label]) => <a key={icon} href={href} target="_blank" rel="noreferrer" aria-label={label} className={btn}><Icon name={icon} size={16} /></a>)}
+                <button type="button" aria-label="Copy link" onClick={() => { navigator.clipboard?.writeText(url).then(() => { setCopied(true); window.setTimeout(() => setCopied(false), 1800); }); }} className={btn}><Icon name={copied ? "check" : "link"} size={16} /></button>
               </div>
             </div>
           </aside>
         </div>
       </article>
-      {related.length > 0 && <Related title="Keep reading" href="/writing"><div className="grid gap-6 md:grid-cols-3">{related.map((x, i) => <PostCard key={x.slug} p={x} i={i} />)}</div></Related>}
+      {related.length > 0 && <Related title="Keep reading" href="/writing"><div className="grid gap-4 md:grid-cols-3">{related.map((x, i) => <PostCard key={x.slug} p={x} i={i} />)}</div></Related>}
       <Newsletter data={{ ...getSectionDef("newsletter")!.defaults }} />
     </>
   );

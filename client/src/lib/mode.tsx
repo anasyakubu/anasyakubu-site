@@ -11,7 +11,7 @@ const read = (): Mode => { try { const v = localStorage.getItem(KEY); return v =
 const resolve = (m: Mode): "light" | "dark" => (m === "system" ? (mq().matches ? "dark" : "light") : m);
 function apply(r: "light" | "dark") {
   document.documentElement.classList.toggle("dark", r === "dark");
-  document.querySelector<HTMLMetaElement>("meta[name='theme-color']")?.setAttribute("content", r === "dark" ? "#121110" : "#F6F2EA");
+  document.querySelector<HTMLMetaElement>("meta[name='theme-color']")?.setAttribute("content", r === "dark" ? "#0C0C0C" : "#F1F1EF");
 }
 
 const Ctx = createContext<{ mode: Mode; resolved: "light" | "dark"; setMode: (m: Mode) => void }>({ mode: "system", resolved: "light", setMode: () => {} });

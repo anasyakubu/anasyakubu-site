@@ -20,10 +20,10 @@ export const DEFAULT_THEME: Theme = {
     resumeUrl: "",
     email: "hello@anasyakubu.dev",
   },
-  // Taken from the illustration: sweater green, glasses mustard, skin pink, shadow wine, paper, night.
-  colors: { primary: "#0F5B31", sun: "#F2A91E", rose: "#E24A6E", wine: "#9C1F3D", paper: "#F6F2EA", night: "#121110" },
-  fonts: { heading: "Bricolage Grotesque", body: "Instrument Sans", mono: "JetBrains Mono" },
-  typography: { baseSize: 16, headingWeight: "750", radius: 14, italicAccent: true },
+  // Neutral studio greys; the illustration's colours (sweater green, glasses mustard, skin pink) are kept for accents.
+  colors: { primary: "#0F5B31", sun: "#F2A91E", rose: "#E24A6E", wine: "#9C1F3D", paper: "#F1F1EF", night: "#0C0C0C" },
+  fonts: { heading: "Funnel Display", body: "Funnel Sans", mono: "Geist Mono" },
+  typography: { baseSize: 16, headingWeight: "560", radius: 22, italicAccent: true },
   announcement: { show: true, label: "Now", text: "Building an AI-assisted code review tool for my final-year project.", href: "/work/ai-code-review" },
   header: { ctaLabel: "Let's talk", ctaHref: "/contact", secondaryLabel: "Book a call", secondaryHref: "/book" },
   booking: {

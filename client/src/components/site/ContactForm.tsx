@@ -25,10 +25,10 @@ export function ContactForm({ title }: { title?: string }) {
   if (sent) {
     return (
       <div className="flex flex-col items-center py-10 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full border-2 border-ink bg-sun text-[#111010]"><Icon name="send" size={20} /></span>
-        <p className="mt-5 font-heading text-2xl font-bold text-ink">Message sent</p>
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-ink text-paper"><Icon name="check" size={22} strokeWidth={2.2} /></span>
+        <p className="mt-5 font-heading text-2xl font-medium tracking-[-0.03em] text-ink">Message sent</p>
         <p className="mt-2 max-w-sm text-sm text-zinc-500">Thanks, {f.name.split(" ")[0]} — I'll reply to {f.email} as soon as I can.</p>
-        <button type="button" onClick={() => { setSent(false); setF({ ...EMPTY, subject: theme.contactSubjects?.[0] || "" }); }} className="mt-6 text-sm font-semibold text-primary">Send another message</button>
+        <button type="button" onClick={() => { setSent(false); setF({ ...EMPTY, subject: theme.contactSubjects?.[0] || "" }); }} className="dl-link mt-6 text-sm font-medium text-ink">Send another message</button>
       </div>
     );
   }
@@ -45,10 +45,10 @@ export function ContactForm({ title }: { title?: string }) {
         <div className="sm:col-span-2"><label className="dl-label" htmlFor="c-msg">Message *</label><textarea id="c-msg" rows={5} className="dl-input resize-y" value={f.message} onChange={(e) => set("message", e.target.value)} /></div>
         <input type="text" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden value={f.website} onChange={(e) => set("website", e.target.value)} />
       </div>
-      {error && <p className="mt-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
+      {error && <p className="mt-4 rounded-[14px] bg-rose/10 px-4 py-3 text-sm text-wine dark:text-rose">{error}</p>}
       <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-zinc-400">I usually reply within a working day.</p>
-        <button type="submit" disabled={busy} className="dl-btn-primary">{busy ? "Sending…" : <>Send message<Icon name="send" size={14} /></>}</button>
+        <button type="submit" disabled={busy} className="group dl-btn-primary">{busy ? "Sending…" : <>Send message<span className="dl-btn-chip"><Icon name="send" size={14} /></span></>}</button>
       </div>
     </form>
   );

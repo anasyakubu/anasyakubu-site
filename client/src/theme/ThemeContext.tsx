@@ -34,8 +34,8 @@ export function applyThemeToDocument(theme: Theme) {
   // Paper colours need separate light and dark values, so they go in a small stylesheet rather than inline.
   let style = document.getElementById("ay-palette") as HTMLStyleElement | null;
   if (!style) { style = document.createElement("style"); style.id = "ay-palette"; document.head.appendChild(style); }
-  style.textContent = `:root{--paper:${rgb(c.paper)};--surface:${mix(c.paper, "#FFFFFF", 0.55)};--sunken:${mix(c.paper, "#000000", 0.035)};--white:${mix(c.paper, "#FFFFFF", 0.55)};--on-ink:${rgb(c.paper)};--dl-primary-soft:${mix(c.primary, "#FFFFFF", 0.82)}}`
-    + `.dark{--paper:${rgb(c.night)};--surface:${mix(c.night, "#FFFFFF", 0.05)};--sunken:${mix(c.night, "#FFFFFF", 0.1)};--white:${mix(c.night, "#FFFFFF", 0.05)};--on-ink:${rgb(c.night)};--dl-primary-soft:${mix(c.primary, "#000000", 0.55)}}`;
+  style.textContent = `:root{--paper:${rgb(c.paper)};--surface:${mix(c.paper, "#FFFFFF", 0.82)};--sunken:${mix(c.paper, "#000000", 0.045)};--white:${mix(c.paper, "#FFFFFF", 0.82)};--on-ink:${rgb(c.paper)};--dl-primary-soft:${mix(c.primary, "#FFFFFF", 0.85)};--accent:${rgb(c.primary)}}`
+    + `.dark{--paper:${rgb(c.night)};--surface:${mix(c.night, "#FFFFFF", 0.06)};--sunken:${mix(c.night, "#FFFFFF", 0.1)};--white:${mix(c.night, "#FFFFFF", 0.06)};--on-ink:${rgb(c.night)};--dl-primary-soft:${mix(c.primary, "#000000", 0.55)};--accent:${mix(c.primary, "#FFFFFF", 0.55)}}`;
 
   const f = { ...DEFAULT_THEME.fonts, ...(theme.fonts || {}) };
   set("--dl-font-heading", `"${f.heading}"`); set("--dl-font-body", `"${f.body}"`); set("--dl-font-mono", `"${f.mono}"`);
@@ -79,7 +79,27 @@ export function deepMerge<T extends object>(base: T, over: unknown): T {
   return out;
 }
 
+/**
+ * Settings saved before the 2026 redesign still hold the old design's defaults (cream paper,
+ * Bricolage/Instrument/JetBrains, weight 750, radius 14). Values nobody changed are upgraded to
+ * the new defaults; anything that was customised in Admin → Design & Settings is kept.
+ */
+const LEGACY: { colors: Record<string, string>; fonts: Record<string, string>; typography: Record<string, unknown> } = {
+  colors: { paper: "#F6F2EA", night: "#121110" },
+  fonts: { heading: "Bricolage Grotesque", body: "Instrument Sans", mono: "JetBrains Mono" },
+  typography: { headingWeight: "750", radius: 14 },
+};
+export function upgradeLegacy(t: Theme): Theme {
+  const same = (a: unknown, b: unknown) => String(a ?? "").toLowerCase() === String(b ?? "").toLowerCase();
+  const colors = { ...t.colors }, fonts = { ...t.fonts }, typography = { ...t.typography };
+  for (const [k, v] of Object.entries(LEGACY.colors)) if (same(colors[k as keyof typeof colors], v)) (colors as Record<string, string>)[k] = (DEFAULT_THEME.colors as Record<string, string>)[k];
+  for (const [k, v] of Object.entries(LEGACY.fonts)) if (same(fonts[k as keyof typeof fonts], v)) (fonts as Record<string, string>)[k] = (DEFAULT_THEME.fonts as Record<string, string>)[k];
+  for (const [k, v] of Object.entries(LEGACY.typography)) if (same(typography[k as keyof typeof typography], v)) (typography as Record<string, unknown>)[k] = (DEFAULT_THEME.typography as Record<string, unknown>)[k];
+  return { ...t, colors, fonts, typography };
+}
+
 export function withFallbacks(t: Theme): Theme {
+  t = upgradeLegacy(t);
   return { ...t, mark: t.mark || DEFAULT_THEME.mark, favicon: t.favicon || DEFAULT_THEME.favicon, portrait: t.portrait || DEFAULT_THEME.portrait };
 }
 

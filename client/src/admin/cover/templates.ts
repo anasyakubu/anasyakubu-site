@@ -56,8 +56,8 @@ export const SIZES: { key: string; name: string; w: number; h: number }[] = [
 
 /* ------------------------------------------------------------------ helpers */
 type Ctx = CanvasRenderingContext2D;
-export const MONO = '"JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace';
-export const HEAD = '"Bricolage Grotesque", "Space Grotesk", ui-sans-serif, system-ui, sans-serif';
+export const MONO = '"Geist Mono", "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
+export const HEAD = '"Funnel Display", "Space Grotesk", ui-sans-serif, system-ui, sans-serif';
 
 /** Deterministic random numbers, so the same seed always draws the same cover. */
 function rng(seed: number) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 10000) / 10000; }; }

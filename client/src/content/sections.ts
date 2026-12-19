@@ -33,12 +33,12 @@ const defs: SectionDef[] = [
   /* ------------------------------------------------------------------ heroes */
   {
     type: "hero", group: "Heroes", icon: "sparkles", label: "Home hero",
-    description: "Big headline beside your illustration, with floating stickers, availability badge, buttons and stats.",
-    fields: [...head(false), f.textarea("text", "Text"), ...btn("primary", "Main button"), ...btn("secondary", "Second button"),
+    description: "Full-screen opening: a 3D room lined with your projects that you fly into as you scroll — or your portrait with orbiting cards.",
+    fields: [...head(false), f.select("style", "Style", ["tunnel", "portrait"], "Tunnel: a 3D room lined with project covers and stickers. Portrait: your illustration with cards orbiting it."), f.textarea("text", "Text"), ...btn("primary", "Main button"), ...btn("secondary", "Second button"),
       f.image("image", "Portrait / illustration", "Transparent PNG works best"), f.bool("showAvailability", "Show the availability badge (from Design & Settings → Profile)"),
       f.list("stickers", "Floating stickers", [f.text("label", "Label"), f.select("color", "Colour", ["sun", "rose", "green", "paper"]), f.icon("icon", "Icon")], "label"),
       f.list("stats", "Stats", [f.text("value", "Value"), f.text("label", "Label")], "value")],
-    defaults: { eyebrow: "Backend · Cloud · Software", title: "I build software that works", titleAccent: "beyond the interface.", text: "", primaryLabel: "View projects", primaryHref: "/work", secondaryLabel: "Let's work together", secondaryHref: "/contact", image: "/brand/me.png", showAvailability: true, stickers: [], stats: [] },
+    defaults: { eyebrow: "Backend · Cloud · Software", title: "I build software that works", titleAccent: "beyond the interface.", text: "", primaryLabel: "View projects", primaryHref: "/work", secondaryLabel: "Let's work together", secondaryHref: "/contact", image: "/brand/me.png", showAvailability: true, stickers: [], stats: [], style: "tunnel" },
   },
   {
     type: "pageHero", group: "Heroes", icon: "heading", label: "Page header",
@@ -50,7 +50,7 @@ const defs: SectionDef[] = [
   /* ------------------------------------------------------------- collections */
   {
     type: "projects", group: "Collections", icon: "briefcase", label: "Projects",
-    description: "Your work from Admin → Projects — a showcase list, a card grid or a compact index, with optional category filters.",
+    description: "Your work from Admin → Projects — showcase (expanding panels), a card grid or an index with hover previews, with optional category filters.",
     fields: [...head(), f.select("layout", "Layout", ["showcase", "grid", "index"]), f.bool("featuredOnly", "Only featured projects"), f.number("limit", "Maximum to show", "0 = all"), f.bool("showFilters", "Show category filters"), ...btn("button", "Button under the list")],
     defaults: { eyebrow: "Selected work", title: "Things I've", titleAccent: "designed & built.", intro: "", layout: "showcase", featuredOnly: false, limit: 0, showFilters: false, buttonLabel: "", buttonHref: "" },
   },
@@ -108,8 +108,8 @@ const defs: SectionDef[] = [
   {
     type: "techStack", group: "Content", icon: "cpu", label: "Tech stack",
     description: "Groups of technologies shown as tags.",
-    fields: [...head(), f.list("groups", "Groups", [f.icon("icon", "Icon"), f.text("title", "Group"), f.textarea("items", "Technologies", "One per line")], "title")],
-    defaults: { eyebrow: "Tech stack", title: "Tools I", titleAccent: "reach for.", intro: "", groups: [] },
+    fields: [...head(), f.bool("showOrbit", "Show the 3D orbit of every technology"), f.list("groups", "Groups", [f.icon("icon", "Icon"), f.text("title", "Group"), f.textarea("items", "Technologies", "One per line")], "title")],
+    defaults: { eyebrow: "Tech stack", title: "Tools I", titleAccent: "reach for.", intro: "", showOrbit: true, groups: [] },
   },
   {
     type: "faq", group: "Content", icon: "messages-square", label: "FAQ",
@@ -129,6 +129,13 @@ const defs: SectionDef[] = [
     description: "Live GitHub profile stats, the contribution calendar and your latest repositories.",
     fields: [...head(), f.text("username", "GitHub username", "Leave empty to use the one in Design & Settings → Profile"), f.bool("showCalendar", "Show the contribution calendar"), f.bool("showRepos", "Show latest repositories"), f.number("repoCount", "How many repositories")],
     defaults: { eyebrow: "Open source", title: "Shipping in", titleAccent: "public.", intro: "", username: "", showCalendar: true, showRepos: true, repoCount: 6 },
+  },
+  {
+    type: "presence", group: "Social proof", icon: "globe", label: "World map",
+    description: "A dotted world map with pins — where you're based and where you work with people — plus a few facts.",
+    fields: [...head(), f.list("pins", "Pins", [f.text("label", "Label"), f.text("text", "Detail (optional)"), f.number("lat", "Latitude", "e.g. 12.0 for Kano"), f.number("lng", "Longitude", "e.g. 8.52 for Kano"), f.bool("home", "Home base")], "label"),
+      f.list("stats", "Facts", [f.text("value", "Value"), f.text("label", "Label")], "value")],
+    defaults: { eyebrow: "Remote, worldwide", title: "Based in Kano.", titleAccent: "Working wherever you are.", intro: "", pins: [{ label: "Kano, Nigeria", text: "Home base, West Africa Time (UTC+1)", lat: 12.0, lng: 8.52, home: true }], stats: [] },
   },
   {
     type: "stats", group: "Social proof", icon: "chart-column", label: "Numbers",

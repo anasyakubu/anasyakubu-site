@@ -4,6 +4,7 @@
  */
 const SPECS: Record<string, string> = {
   // Display — headings
+  "Funnel Display": "wght@300..800",
   "Bricolage Grotesque": "opsz,wght@12..96,400..800",
   "Space Grotesk": "wght@400;500;600;700",
   "Syne": "wght@500;600;700;800",
@@ -13,6 +14,7 @@ const SPECS: Record<string, string> = {
   "Sora": "wght@300;400;500;600;700;800",
   "Outfit": "wght@300;400;500;600;700;800",
   // Text — body
+  "Funnel Sans": "wght@300..800",
   "Instrument Sans": "wght@400;500;600;700",
   "Inter": "wght@300;400;500;600;700;800",
   "DM Sans": "wght@300;400;500;600;700",
@@ -30,9 +32,9 @@ const SPECS: Record<string, string> = {
 delete (SPECS as Record<string, string>)["Clash Grotesk"]; // not on Google Fonts
 
 export const FONT_OPTIONS = Object.keys(SPECS);
-export const HEADING_FONTS = ["Bricolage Grotesque", "Space Grotesk", "Syne", "Unbounded", "Archivo", "Sora", "Outfit"];
-export const BODY_FONTS = ["Instrument Sans", "Inter", "DM Sans", "Geist", "Manrope", "Plus Jakarta Sans", "IBM Plex Sans"];
-export const MONO_FONTS = ["JetBrains Mono", "IBM Plex Mono", "Space Mono", "Fira Code", "Geist Mono"];
+export const HEADING_FONTS = ["Funnel Display", "Bricolage Grotesque", "Space Grotesk", "Syne", "Unbounded", "Archivo", "Sora", "Outfit"];
+export const BODY_FONTS = ["Funnel Sans", "Instrument Sans", "Inter", "DM Sans", "Geist", "Manrope", "Plus Jakarta Sans", "IBM Plex Sans"];
+export const MONO_FONTS = ["Geist Mono", "JetBrains Mono", "IBM Plex Mono", "Space Mono", "Fira Code"];
 
 export function googleFontsHref(...families: string[]) {
   const fams = [...new Set(families.filter(Boolean))].map((f) => {

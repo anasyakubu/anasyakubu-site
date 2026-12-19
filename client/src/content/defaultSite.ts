@@ -76,6 +76,7 @@ export const DEFAULT_PAGES: Page[] = [
     sec("projects", { eyebrow: "Selected work", title: "Products I've", titleAccent: "designed & built.", intro: "SaaS platforms, payment infrastructure, AI developer tools and community software — from the database up.", featuredOnly: true, limit: 4, layout: "showcase", buttonLabel: "All projects", buttonHref: "/work" }),
     sec("services", { _bg: "subtle", eyebrow: "What I do", title: "Backend, cloud", titleAccent: "& everything in between.", featuredOnly: true, limit: 6, buttonLabel: "All services", buttonHref: "/services" }),
     sec("github", { eyebrow: "Open source", title: "Shipping in", titleAccent: "public.", intro: "Live from GitHub — contributions over the last year and what I've been pushing lately." }),
+    sec("presence", { intro: "I work remotely with founders and teams across time zones, with a few hours of overlap for calls and quick replies." }),
     sec("posts", { eyebrow: "Writing", title: "Notes from", titleAccent: "the terminal.", intro: "Backend patterns, cloud lessons and things I learned the hard way.", limit: 3, buttonLabel: "Read all posts", buttonHref: "/writing" }),
     CTA,
   ]),
