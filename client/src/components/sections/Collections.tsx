@@ -214,13 +214,14 @@ export function PostCard({ p, i = 0 }: { p: Post; i?: number; large?: boolean })
 /** Wide card for the newest post: picture on one side, story on the other. */
 export function FeaturedPost({ p }: { p: Post }) {
   return (
-    <Link to={`/writing/${p.slug}`} className="dl-reveal dl-card-hard group grid overflow-hidden md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-      <div className="relative overflow-hidden md:min-h-[440px]"><Img src={p.coverImage} alt="" className="block aspect-[16/9] w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.04] md:absolute md:inset-0 md:aspect-auto md:h-full" /></div>
-      <div className="flex flex-col p-6 sm:p-10">
-        {p.category && <span className="dl-chip self-start">{p.category}</span>}
-        <h3 className="mt-5 font-heading text-[1.9rem] font-medium leading-[1.08] tracking-[-0.04em] sm:text-[2.4rem]">{p.title}</h3>
-        <p className="mt-4 text-[1.02rem] leading-relaxed text-muted">{p.excerpt}</p>
-        <div className="mt-auto flex items-center justify-between gap-4 pt-8 text-[13px] text-muted">
+    <Link to={`/writing/${p.slug}`} className="dl-reveal dl-card-hard group grid overflow-hidden lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+      {/* The cover keeps its own 16:9 shape so it is never cropped; the text is clamped to fit beside it. */}
+      <div className="relative aspect-[16/9] overflow-hidden bg-sunken lg:self-center"><Img src={p.coverImage} alt="" className="absolute inset-0 block h-full w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.04]" /></div>
+      <div className="flex min-w-0 flex-col p-6 sm:p-9 lg:px-9 lg:py-8">
+        {p.category && <span className="dl-chip max-w-full self-start truncate">{p.category}</span>}
+        <h3 className="mt-4 font-heading text-[1.9rem] font-medium leading-[1.08] tracking-[-0.04em] sm:text-[2.3rem] lg:line-clamp-4 lg:text-[clamp(1.5rem,2vw,2.1rem)]">{p.title}</h3>
+        <p className="mt-3 text-[1rem] leading-relaxed text-muted lg:line-clamp-2 xl:line-clamp-3">{p.excerpt}</p>
+        <div className="mt-auto flex items-center justify-between gap-4 pt-6 text-[13px] text-muted">
           <span className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-ink" />{meta(p)}</span>
           <span className="font-heading text-[15px] font-medium text-ink">by {p.authorName}</span>
         </div>
