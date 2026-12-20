@@ -87,13 +87,13 @@ export function Services({ data }: { data: SectionData }) {
 /* ------------------------------------------------------------ projects --- */
 export function ProjectCard({ p, i = 0 }: { p: Project; i?: number }) {
   return (
-    <Link to={`/work/${p.slug}`} style={delay(i)} className="dl-reveal dl-card-hard group flex flex-col p-2">
-      <div className="relative overflow-hidden rounded-inner">
-        <Img src={p.coverImage} alt={p.title} className="aspect-[4/3] w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.05]" />
-        {p.status && <StatusPill status={p.status} className="absolute left-3 top-3" />}
-        {p.industry && <span className="dl-sticker absolute right-3 top-3">{p.industry}</span>}
+    <Link to={`/work/${p.slug}`} style={delay(i)} className="dl-reveal dl-card-hard group flex flex-col overflow-hidden">
+      <div className="relative overflow-hidden">
+        <Img src={p.coverImage} alt={p.title} className="block aspect-[16/10] w-full object-cover object-top transition duration-[1200ms] ease-out group-hover:scale-[1.05]" />
+        {p.status && <StatusPill status={p.status} className="absolute left-4 top-4" />}
+        {p.industry && <span className="dl-sticker absolute right-4 top-4">{p.industry}</span>}
       </div>
-      <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
+      <div className="flex flex-1 flex-col px-6 pb-6 pt-5">
         <div className="flex items-baseline justify-between gap-3"><h3 className="dl-h3">{p.title}</h3>{p.year && <span className="text-[13px] text-muted">{p.year}</span>}</div>
         <p className="mt-2 line-clamp-2 flex-1 text-[15px] leading-relaxed text-muted">{p.summary}</p>
         {p.stack?.length > 0 && <p className="mt-4 truncate text-[13px] text-ink/55">{p.stack.slice(0, 5).join(" / ")}</p>}
@@ -114,7 +114,7 @@ function Showcase({ list }: { list: Project[] }) {
           return (
             <Link key={p.slug} to={`/work/${p.slug}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} aria-label={`${p.title} — ${p.summary}`}
               className="group relative min-w-[64px] overflow-hidden rounded-card bg-sunken transition-[flex-grow] duration-[900ms] ease-out" style={{ flexGrow: on ? 9 : 1, flexBasis: 0 }}>
-              <Img src={p.coverImage} alt="" className={cx("absolute inset-0 h-full w-full object-cover transition duration-[900ms] ease-out", on ? "scale-100 grayscale-0" : "scale-[1.15] grayscale")} />
+              <Img src={p.coverImage} alt="" className={cx("absolute inset-0 block h-full w-full max-w-none object-cover object-top transition duration-[900ms] ease-out", on ? "grayscale-0" : "grayscale")} />
               <div className={cx("absolute inset-0 transition-opacity duration-700", on ? "bg-gradient-to-t from-black/55 via-black/0 to-black/0" : "bg-black/25")} />
               <span className={cx("absolute bottom-6 left-1/2 origin-center -translate-x-1/2 whitespace-nowrap font-heading text-[17px] font-medium tracking-[-0.02em] text-white transition-opacity duration-500 [writing-mode:vertical-rl] rotate-180", on ? "opacity-0" : "opacity-100")}>{p.title}</span>
               <div className={cx("absolute inset-x-4 bottom-4 transition-[opacity,transform] duration-700 ease-out", on ? "translate-y-0 opacity-100 delay-300" : "pointer-events-none translate-y-6 opacity-0")}>
