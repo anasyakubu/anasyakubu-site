@@ -197,12 +197,12 @@ const meta = (p: Post) => `${p.readingMinutes || readingMinutes(p.body)} min rea
 
 export function PostCard({ p, i = 0 }: { p: Post; i?: number; large?: boolean }) {
   return (
-    <Link to={`/writing/${p.slug}`} style={delay(i)} className="dl-reveal dl-card-hard group flex flex-col p-2">
-      <div className="relative overflow-hidden rounded-inner">
-        <Img src={p.coverImage} alt="" className="aspect-[16/11] w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.05]" />
-        {(p.category || p.type) && <span className="dl-sticker absolute right-3 top-3">{p.category || (p.type === "article" ? "Article" : "Blog")}</span>}
+    <Link to={`/writing/${p.slug}`} style={delay(i)} className="dl-reveal dl-card-hard group flex flex-col overflow-hidden">
+      <div className="relative overflow-hidden">
+        <Img src={p.coverImage} alt="" className="block aspect-[16/9] w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.05]" />
+        {(p.category || p.type) && <span className="dl-sticker absolute right-4 top-4 max-w-[calc(100%-2rem)] truncate">{p.category || (p.type === "article" ? "Article" : "Blog")}</span>}
       </div>
-      <div className="flex flex-1 flex-col px-4 pb-4 pt-5">
+      <div className="flex flex-1 flex-col px-6 pb-6 pt-5">
         <h3 className="text-[1.3rem] font-medium leading-[1.2] tracking-[-0.025em]">{p.title}</h3>
         <p className="mt-2 line-clamp-2 text-[15px] leading-relaxed text-muted">{p.excerpt}</p>
         <p className="mt-auto flex items-center gap-2 pt-5 text-[13px] text-muted"><span className="h-1.5 w-1.5 rounded-full bg-ink" />{meta(p)}<span className="ml-auto">{fmtDate(p.publishedAt)}</span></p>
@@ -214,9 +214,9 @@ export function PostCard({ p, i = 0 }: { p: Post; i?: number; large?: boolean })
 /** Wide card for the newest post: picture on one side, story on the other. */
 export function FeaturedPost({ p }: { p: Post }) {
   return (
-    <Link to={`/writing/${p.slug}`} className="dl-reveal dl-card-hard group grid gap-2 p-2 md:grid-cols-2">
-      <div className="overflow-hidden rounded-inner"><Img src={p.coverImage} alt="" className="aspect-[16/11] h-full w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.04] md:aspect-auto md:min-h-[400px]" /></div>
-      <div className="flex flex-col p-5 sm:p-8">
+    <Link to={`/writing/${p.slug}`} className="dl-reveal dl-card-hard group grid overflow-hidden md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+      <div className="relative overflow-hidden md:min-h-[440px]"><Img src={p.coverImage} alt="" className="block aspect-[16/9] w-full object-cover transition duration-[1200ms] ease-out group-hover:scale-[1.04] md:absolute md:inset-0 md:aspect-auto md:h-full" /></div>
+      <div className="flex flex-col p-6 sm:p-10">
         {p.category && <span className="dl-chip self-start">{p.category}</span>}
         <h3 className="mt-5 font-heading text-[1.9rem] font-medium leading-[1.08] tracking-[-0.04em] sm:text-[2.4rem]">{p.title}</h3>
         <p className="mt-4 text-[1.02rem] leading-relaxed text-muted">{p.excerpt}</p>
