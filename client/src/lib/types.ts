@@ -57,6 +57,14 @@ export interface Project {
   summary: string; coverImage: string; gallery: { image: string; caption: string }[];
   challenge: string; solution: string; results: string; metrics: { value: string; label: string }[]; stack: string[];
   liveUrl: string; testimonial: { quote: string; author: string; role: string };
+  /** "web" (default), "mobile" or "both". Mobile projects can show their app screens in phones. */
+  platform?: "web" | "mobile" | "both";
+  /** App screenshots, or finished mockups when screensFramed is on. */
+  screens?: { image: string; caption: string }[];
+  screensFramed?: boolean;
+  appStoreUrl?: string; playStoreUrl?: string;
+  /** Backdrop colour behind the phones, e.g. #0F5B31. */
+  brandColor?: string;
   featured: boolean; isPublished: boolean; order?: number; seo: Seo;
 }
 

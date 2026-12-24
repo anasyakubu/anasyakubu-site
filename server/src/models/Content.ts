@@ -41,6 +41,13 @@ const ProjectSchema = new Schema({
   metrics: { type: [{ value: String, label: String, _id: false }], default: [] },
   stack: { type: [String], default: [] },
   liveUrl: { type: String, default: "" },
+  // Mobile apps: platform, app screens (screenshots, or mockups when screensFramed), store links, backdrop colour.
+  platform: { type: String, enum: ["web", "mobile", "both"], default: "web" },
+  screens: { type: [{ image: String, caption: { type: String, default: "" }, _id: false }], default: [] },
+  screensFramed: { type: Boolean, default: false },
+  appStoreUrl: { type: String, default: "" },
+  playStoreUrl: { type: String, default: "" },
+  brandColor: { type: String, default: "", trim: true },
   testimonial: { quote: { type: String, default: "" }, author: { type: String, default: "" }, role: { type: String, default: "" } },
   featured: { type: Boolean, default: false },
   isPublished: { type: Boolean, default: true },

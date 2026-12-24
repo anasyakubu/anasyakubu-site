@@ -22,7 +22,8 @@ export function contentTransform(key: keyof typeof RICH, model: Model<any>, titl
   return async (body: any, req: Request) => {
     const b = stripOperators(body);
     for (const k of RICH[key]) if (typeof b[k] === "string") b[k] = await cleanRichText(b[k]);
-    for (const k of ["url", "liveUrl", "repoUrl"]) if (k in b) b[k] = safeUrl(b[k]);
+    for (const k of ["url", "liveUrl", "repoUrl", "appStoreUrl", "playStoreUrl"]) if (k in b) b[k] = safeUrl(b[k]);
+    if ("brandColor" in b && !/^(#(?:[0-9a-f]{3}|[0-9a-f]{6}))?$/i.test(String(b.brandColor || "").trim())) b.brandColor = "";
     if ((b.slug !== undefined || (!req.params.id && b[titleKey]))) {
       b.slug = await uniqueSlug(model, slugify(String(b.slug || b[titleKey] || "")).slice(0, 80), req.params.id);
     }

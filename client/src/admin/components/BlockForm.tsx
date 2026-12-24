@@ -43,7 +43,7 @@ export function FieldControl({ field: f, value, onChange }: { field: FieldDef; v
     case "boolean":
       return <div><Toggle checked={!!value} onChange={onChange} label={f.label} />{f.hint && <span className="mt-1 block text-xs text-zinc-500">{f.hint}</span>}</div>;
     case "select":
-      return <Field label={f.label} hint={f.hint}><Select value={value ?? ""} onChange={(e) => onChange(e.target.value)}>{(f.options || []).map((o) => <option key={o} value={o}>{o}</option>)}</Select></Field>;
+      return <Field label={f.label} hint={f.hint}><Select value={value ?? ""} onChange={(e) => onChange(e.target.value)}>{(f.options || []).map((o) => <option key={o} value={o}>{f.optionLabels?.[o] ?? o}</option>)}</Select></Field>;
     case "image":
       return <ImagePicker label={f.label} value={value ?? ""} onChange={onChange} hint={f.hint} />;
     case "icon":

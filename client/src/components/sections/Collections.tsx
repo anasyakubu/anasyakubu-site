@@ -5,6 +5,10 @@ import type { Post, Project, Service } from "../../lib/types";
 import { cx } from "../../lib/utils";
 import { Icon } from "../ui/Icon";
 import { Arrow, Buttons, Img, Section, SectionHead, Skeleton, StatusPill, type SectionData } from "../site/ui";
+import { ProjectCover } from "../site/Phone";
+import { isApp } from "../../lib/projects";
+
+const MOBILE = "Mobile apps";
 
 const take = <T,>(arr: T[] | null, featuredOnly: boolean, limit: number, isFeatured: (x: T) => boolean) => {
   if (!arr) return null;
@@ -89,8 +93,8 @@ export function ProjectCard({ p, i = 0 }: { p: Project; i?: number }) {
   return (
     <Link to={`/work/${p.slug}`} style={delay(i)} className="dl-reveal dl-card-hard group flex flex-col overflow-hidden">
       <div className="relative overflow-hidden">
-        <Img src={p.coverImage} alt={p.title} className="block aspect-[16/10] w-full object-cover object-top transition duration-[1200ms] ease-out group-hover:scale-[1.05]" />
-        {p.status && <StatusPill status={p.status} className="absolute left-4 top-4" />}
+        <ProjectCover p={p} alt={p.title} className="block aspect-[16/10] w-full object-cover object-top transition duration-[1200ms] ease-out group-hover:scale-[1.05]" />
+        {(p.status || isApp(p)) && <div className="absolute left-4 top-4 flex flex-wrap gap-1.5">{p.status && <StatusPill status={p.status} />}{isApp(p) && <span className="dl-sticker"><Icon name="smartphone" size={13} />App</span>}</div>}
         {p.industry && <span className="dl-sticker absolute right-4 top-4">{p.industry}</span>}
       </div>
       <div className="flex flex-1 flex-col px-6 pb-6 pt-5">
@@ -114,7 +118,7 @@ function Showcase({ list }: { list: Project[] }) {
           return (
             <Link key={p.slug} to={`/work/${p.slug}`} onMouseEnter={() => setActive(i)} onFocus={() => setActive(i)} aria-label={`${p.title} — ${p.summary}`}
               className="group relative min-w-[64px] overflow-hidden rounded-card bg-sunken transition-[flex-grow] duration-[900ms] ease-out" style={{ flexGrow: on ? 9 : 1, flexBasis: 0 }}>
-              <Img src={p.coverImage} alt="" className={cx("absolute inset-0 block h-full w-full max-w-none object-cover object-top transition duration-[900ms] ease-out", on ? "grayscale-0" : "grayscale")} />
+              <ProjectCover p={p} lifted className={cx("absolute inset-0 block h-full w-full max-w-none object-cover object-top transition duration-[900ms] ease-out", on ? "grayscale-0" : "grayscale")} />
               <div className={cx("absolute inset-0 transition-opacity duration-700", on ? "bg-gradient-to-t from-black/55 via-black/0 to-black/0" : "bg-black/25")} />
               <span className={cx("absolute bottom-6 left-1/2 origin-center -translate-x-1/2 whitespace-nowrap font-heading text-[17px] font-medium tracking-[-0.02em] text-white transition-opacity duration-500 [writing-mode:vertical-rl] rotate-180", on ? "opacity-0" : "opacity-100")}>{p.title}</span>
               <div className={cx("absolute inset-x-4 bottom-4 transition-[opacity,transform] duration-700 ease-out", on ? "translate-y-0 opacity-100 delay-300" : "pointer-events-none translate-y-6 opacity-0")}>
@@ -163,7 +167,7 @@ function IndexList({ list }: { list: Project[] }) {
       ))}
       <div aria-hidden className="pointer-events-none absolute left-0 top-0 z-10 hidden w-[300px] overflow-hidden rounded-[18px] shadow-lift transition-[opacity,transform] duration-300 ease-out lg:block"
         style={{ transform: `translate(${pos.x + 24}px, ${pos.y - 100}px) rotate(${hover === null ? 0 : -3}deg) scale(${hover === null ? 0.85 : 1})`, opacity: hover === null ? 0 : 1 }}>
-        {list.map((p, i) => <Img key={p.slug} src={p.coverImage} alt="" className={cx("aspect-[4/3] w-full object-cover", i === hover ? "block" : "hidden")} />)}
+        {list.map((p, i) => <ProjectCover key={p.slug} p={p} className={cx("aspect-[4/3] w-full object-cover", i === hover ? "block" : "hidden")} />)}
       </div>
     </div>
   );
@@ -173,8 +177,9 @@ export function Projects({ data }: { data: SectionData }) {
   const all = useList("projects");
   const [cat, setCat] = useState("All");
   const base = take(all, !!data.featuredOnly, 0, (p) => !!p.featured);
-  const cats = useMemo(() => ["All", ...new Set((base || []).map((p) => p.industry).filter(Boolean))], [base]);
-  const filtered = (base || []).filter((p) => cat === "All" || p.industry === cat);
+  // "Mobile apps" appears as a filter as soon as one project is an app; the rest come from each project's category.
+  const cats = useMemo(() => ["All", ...((base || []).some(isApp) ? [MOBILE] : []), ...new Set((base || []).map((p) => p.industry).filter(Boolean))], [base]);
+  const filtered = (base || []).filter((p) => cat === "All" || (cat === MOBILE ? isApp(p) : p.industry === cat));
   const list = base ? (Number(data.limit) > 0 ? filtered.slice(0, Number(data.limit)) : filtered) : null;
   const layout = data.layout || "showcase";
   return (

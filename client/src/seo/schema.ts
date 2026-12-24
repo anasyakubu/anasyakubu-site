@@ -72,7 +72,7 @@ export function project(p: Project, path: string, description: string) {
   return clean({
     "@context": "https://schema.org", "@type": "CreativeWork", "@id": `${canonicalUrl(path)}#work`,
     name: p.title, headline: p.title, description, url: canonicalUrl(path),
-    image: p.coverImage ? absoluteUrl(p.coverImage) : undefined,
+    image: (() => { const imgs = [p.coverImage, ...(p.screens || []).map((s) => s.image)].filter(Boolean).slice(0, 6).map((u) => absoluteUrl(u)); return imgs.length > 1 ? imgs : imgs[0]; })(),
     creator: { "@id": ID.person() }, author: { "@id": ID.person() },
     dateCreated: /^\d{4}$/.test(p.year || "") ? p.year : undefined,
     genre: p.industry || undefined, keywords: [...(p.services || []), ...(p.stack || [])].join(", ") || undefined,

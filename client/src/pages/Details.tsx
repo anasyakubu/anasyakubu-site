@@ -8,6 +8,9 @@ import { useSeo } from "../seo/useSeo";
 import { postMeta, projectMeta, serviceMeta } from "../seo/meta";
 import { canonicalUrl } from "../seo/config";
 import { PostCard, ProjectCard, ServiceCard } from "../components/sections/Collections";
+import { ProjectCover, ScreensStrip, StoreButtons } from "../components/site/Phone";
+import { platformLabel } from "../lib/projects";
+import type { Project } from "../lib/types";
 import { Cta, Newsletter } from "../components/sections/Blocks";
 import { PostBody, useActiveHeading, type TocItem } from "../components/site/PostBody";
 import { useTheme } from "../theme/ThemeContext";
@@ -81,13 +84,13 @@ export function ServiceDetail() {
 }
 
 /** The cover starts tilted back like a screen on a desk and lies flat as you scroll to it. */
-function TiltCover({ src, alt }: { src: string; alt: string }) {
+function TiltCover({ src, alt, project }: { src: string; alt: string; project?: Project }) {
   const [ref, p] = useScrollProgress<HTMLDivElement>();
   const t = useReducedMotion() ? 1 : Math.min(1, p * 2.4);
   return (
     <div ref={ref} className="dl-container" style={{ perspective: "1600px" }}>
       <div className="overflow-hidden rounded-card bg-sunken shadow-lift" style={{ transform: `rotateX(${(1 - t) * 24}deg) scale(${0.9 + t * 0.1})`, transformOrigin: "50% 100%" }}>
-        <Img src={src} alt={alt} eager className="aspect-[16/8.5] w-full object-cover" />
+        {project ? <ProjectCover p={project} alt={alt} eager className="aspect-[16/8.5] w-full object-cover" /> : <Img src={src} alt={alt} eager className="aspect-[16/8.5] w-full object-cover" />}
       </div>
     </div>
   );
@@ -103,7 +106,7 @@ export function ProjectDetail() {
   useReveal(p);
   if (status === "loading") return <Loading />;
   if (!p) return <NotFound />;
-  const facts: [string, string][] = ([["Context", p.client], ["Category", p.industry], ["Role", p.role], ["Year", p.year]] as [string, string][]).filter(([, v]) => v);
+  const facts: [string, string][] = ([["Context", p.client], ["Category", p.industry], ["Platform", platformLabel(p)], ["Role", p.role], ["Year", p.year]] as [string, string][]).filter(([, v]) => v);
   const idx = (all || []).findIndex((x) => x.slug === p.slug);
   const next = all && all.length > 1 ? all[(idx + 1) % all.length] : null;
   return (
@@ -118,20 +121,22 @@ export function ProjectDetail() {
           <div className="animate-rise [animation-delay:160ms]">
             <p className="text-[1.08rem] leading-relaxed text-muted">{p.summary}</p>
             <div className="mt-7 flex flex-wrap gap-3">
-              {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer" className="group dl-btn-primary">Visit the live site<Chip /></a>}
+              <StoreButtons p={p} />
+              {p.liveUrl && <a href={p.liveUrl} target="_blank" rel="noreferrer" className={cx("group", p.appStoreUrl || p.playStoreUrl ? "dl-btn-secondary" : "dl-btn-primary")}>{p.platform === "mobile" ? "Visit the website" : "Visit the live site"}{!(p.appStoreUrl || p.playStoreUrl) && <Chip />}</a>}
               {p.repoUrl && <a href={p.repoUrl} target="_blank" rel="noreferrer" className="dl-btn-secondary"><Icon name="github" size={16} />Source code</a>}
             </div>
           </div>
         </div>
       </Shell>
-      <TiltCover src={p.coverImage} alt={p.title} />
+      <TiltCover src={p.coverImage} alt={p.title} project={p} />
       {facts.length > 0 && (
         <div className="dl-container">
-          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-4">
+          <dl className={cx("mt-10 grid grid-cols-2 gap-x-8 gap-y-6", facts.length > 4 ? "lg:grid-cols-5" : "lg:grid-cols-4")}>
             {facts.map(([k, v]) => <div key={k} className="border-t border-ink/15 pt-4"><dt className="text-[13px] text-muted">{k}</dt><dd className="mt-1 font-medium">{v}</dd></div>)}
           </dl>
         </div>
       )}
+      <ScreensStrip p={p} />
       <section className="py-20 lg:py-28">
         <div className="dl-container grid gap-16 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
           <div className="space-y-16">
@@ -154,7 +159,7 @@ export function ProjectDetail() {
       {next && (
         <div className="dl-container">
           <Link to={`/work/${next.slug}`} className="tone-ink group relative block overflow-hidden rounded-card">
-            <Img src={next.coverImage} alt="" className="absolute inset-0 h-full w-full object-cover opacity-30 grayscale transition duration-[1200ms] group-hover:scale-105 group-hover:opacity-50 group-hover:grayscale-0" />
+            <ProjectCover p={next} className="absolute inset-0 h-full w-full object-cover opacity-30 grayscale transition duration-[1200ms] group-hover:scale-105 group-hover:opacity-50 group-hover:grayscale-0" />
             <div className="relative flex items-center justify-between gap-6 p-8 sm:p-14">
               <div><p className="text-sm text-muted">Next project</p><p className="mt-3 font-heading text-[2.6rem] font-medium leading-none tracking-[-0.05em] transition duration-700 group-hover:translate-x-2 sm:text-[4.5rem]">{next.title}</p></div>
               <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-ink text-paper transition duration-500 group-hover:-rotate-45"><Icon name="arrow-right" size={24} /></span>

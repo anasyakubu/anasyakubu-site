@@ -13,6 +13,7 @@ export interface FieldDef {
   type: FieldType;
   hint?: string;
   options?: string[];               // select
+  optionLabels?: Record<string, string>; // select: shown instead of the stored value
   fields?: FieldDef[];              // list item shape
   multiline?: boolean;              // text with "\n" line breaks (headlines)
   itemLabel?: string;               // list: which sub-field to show as the row title
@@ -28,7 +29,7 @@ export const f = {
   icon: (key: string, label: string, hint = "Any lucide.dev icon name, e.g. code-xml, smartphone, cloud, sparkles, shield-check"): FieldDef => ({ key, label, type: "icon", hint }),
   bool: (key: string, label: string, hint?: string): FieldDef => ({ key, label, type: "boolean", hint }),
   number: (key: string, label: string, hint?: string): FieldDef => ({ key, label, type: "number", hint }),
-  select: (key: string, label: string, options: string[], hint?: string): FieldDef => ({ key, label, type: "select", options, hint }),
+  select: (key: string, label: string, options: string[], hint?: string, optionLabels?: Record<string, string>): FieldDef => ({ key, label, type: "select", options, hint, optionLabels }),
   tags: (key: string, label: string, hint?: string): FieldDef => ({ key, label, type: "tags", hint }),
   list: (key: string, label: string, fields: FieldDef[], itemLabel?: string, hint?: string): FieldDef => ({ key, label, type: "list", fields, itemLabel, hint }),
 };

@@ -88,7 +88,7 @@ async function discoverRoutes() {
   for (const k of ["services", "projects"]) {
     for (const x of await fetchKey(`list:${k}`)) {
       if (x.isPublished === false) continue;
-      add(`/${k === "projects" ? "work" : "services"}/${x.slug}`, x.updatedAt, k === "projects" ? [x.coverImage, ...(x.gallery || []).map((g) => g.image)] : [x.image]);
+      add(`/${k === "projects" ? "work" : "services"}/${x.slug}`, x.updatedAt, k === "projects" ? [x.coverImage, ...(x.screens || []).map((s) => s.image), ...(x.gallery || []).map((g) => g.image)] : [x.image]);
     }
   }
   // Every published post, page by page.
